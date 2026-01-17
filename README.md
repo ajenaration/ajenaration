@@ -1,4 +1,4 @@
-# Hi, I'm Ayana
+# Hi, I'm Ayana (/ə ˈjenə/)
 
 I'm a passionate backend engineer with experience across fast-paced startups, FAANG, telecommunications, and entertainment. I specialize in building scalable systems and love working with cloud infrastructure, databases, and API development.
 
