@@ -10,7 +10,7 @@ export const contentStats: ContentStat[] = [
     icon: <Youtube size={20} />,
     url: 'https://www.youtube.com/watch?v=8m58xF2bnI8',
     views: '12.5K',
-    title: 'Setup Tour & Tech Review',
+    title: 'FlixList Project Walkthrough',
     image: 'https://img.youtube.com/vi/8m58xF2bnI8/maxresdefault.jpg'
   },
   {
@@ -18,31 +18,31 @@ export const contentStats: ContentStat[] = [
     icon: <TiktokIcon size={20} />,
     url: 'https://www.tiktok.com/@ajenaration/video/7563638573807766814',
     views: '45.2K',
-    title: 'Mechanical Keyboard Build',
-    image: 'https://csspicker.dev/api/image/?q=mechanical+keyboard&image_type=photo'
+    title: 'What I Do When us-east-1 is Down',
+    image: 'https://csspicker.dev/api/image/?q=server+outage+monitoring&image_type=photo'
   },
   {
     platform: 'TikTok',
     icon: <TiktokIcon size={20} />,
     url: 'https://www.tiktok.com/@ajenaration/video/7563720367739505951',
     views: '82.1K',
-    title: 'Day in the Life: Engineer',
-    image: 'https://csspicker.dev/api/image/?q=coding+setup&image_type=photo'
+    title: 'Day in the Life ft. PagerDuty',
+    image: 'https://csspicker.dev/api/image/?q=incident+response+monitoring&image_type=photo'
   },
   {
     platform: 'TikTok',
     icon: <TiktokIcon size={20} />,
     url: 'https://www.tiktok.com/@ajenaration/video/7574134173900885279',
     views: '28.4K',
-    title: 'Smart Home Integration',
-    image: 'https://csspicker.dev/api/image/?q=smart+home&image_type=photo'
+    title: 'Working Hard When Cloudflare is Down',
+    image: 'https://csspicker.dev/api/image/?q=internet+outage+dns+cloudflare&image_type=photo'
   },
   {
     platform: 'TikTok',
     icon: <TiktokIcon size={20} />,
     url: 'https://www.tiktok.com/@ajenaration/video/7574331979953474846',
     views: '156K',
-    title: 'Viral Tech Tips',
-    image: 'https://csspicker.dev/api/image/?q=tech+gadgets&image_type=photo'
+    title: 'Work vs Personal: Another Cloudflare Outage',
+    image: 'https://csspicker.dev/api/image/?q=dual+laptop+setup+multitasking&image_type=photo'
   }
 ];
