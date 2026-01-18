@@ -17,6 +17,7 @@ export const useNavigation = () => {
   const getInitialView = useCallback((): ViewType => {
     const path = window.location.pathname;
     if (path === '/about') return 'about';
+    if (path === '/work') return 'work';
     if (path === '/sponsorship') return 'sponsorship';
     return 'home';
   }, []);

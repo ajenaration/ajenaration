@@ -44,7 +44,18 @@ const TechStackModal: React.FC<TechStackModalProps> = ({ isOpen, onClose, termin
             </div>
           </div>
           <div className="p-8 space-y-8 bg-[#0a0a0a] max-h-[70vh] overflow-y-auto">
-            {/* Render tech stack here */}
+            {Object.entries(fullTechStack).map(([category, techs]) => (
+              <div key={category}>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">{category}</h3>
+                <div className="flex flex-wrap gap-3">
+                  {techs.map((tech) => (
+                    <span key={tech} className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-sm font-medium text-gray-300 hover:border-cyan-400 hover:text-cyan-400 transition-colors">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

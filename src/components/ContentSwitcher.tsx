@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { Code2, BookOpen } from 'lucide-react';
-import { projects } from '../data/projects';
-import { blogPosts } from '../data/blogPosts';
+import { Code2, BookOpen, ArrowRight } from 'lucide-react';
+import { useNavigation } from '../hooks/useNavigation';
+import { homepageProjects } from '../data/homepageProjects';
+import { homepageBlogPosts } from '../data/homepageBlogPosts';
 import ProjectCard from './ui/ProjectCard';
 import BlogPostCard from './ui/BlogPostCard';
 
 const ContentSwitcher: React.FC = () => {
+  const { navigateTo } = useNavigation();
   const [activeTab, setActiveTab] = useState<'projects' | 'blog'>('projects');
 
   return (
@@ -29,17 +31,37 @@ const ContentSwitcher: React.FC = () => {
         </div>
 
         {activeTab === 'projects' ? (
-          <div className="grid md:grid-cols-3 gap-8">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
+          <>
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
+              {homepageProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+            <div className="flex justify-center">
+              <button 
+                onClick={() => navigateTo('work')}
+                className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-black font-bold rounded-xl transition-all transform hover:scale-105"
+              >
+                View All Projects <ArrowRight size={20} />
+              </button>
+            </div>
+          </>
         ) : (
-          <div className="max-w-3xl mx-auto space-y-6">
-            {blogPosts.map((post) => (
-              <BlogPostCard key={post.id} post={post} />
-            ))}
-          </div>
+          <>
+            <div className="max-w-3xl mx-auto space-y-6 mb-12">
+              {homepageBlogPosts.map((post) => (
+                <BlogPostCard key={post.id} post={post} />
+              ))}
+            </div>
+            <div className="flex justify-center">
+              <button 
+                onClick={() => navigateTo('work')}
+                className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-black font-bold rounded-xl transition-all transform hover:scale-105"
+              >
+                View All Articles <ArrowRight size={20} />
+              </button>
+            </div>
+          </>
         )}
       </div>
     </section>

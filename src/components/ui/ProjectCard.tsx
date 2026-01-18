@@ -2,8 +2,16 @@ import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Project } from '../../types';
 
-const ProjectCard = ({ project }: { project: Project }) => (
-  <div className="group relative bg-[#1a1a1a] border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all">
+interface ProjectCardProps {
+  project: Project;
+  onClick?: () => void;
+}
+
+const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) => (
+  <div 
+    onClick={onClick}
+    className="group relative bg-[#1a1a1a] border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all cursor-pointer"
+  >
     <div className="h-48 overflow-hidden">
       <div className="absolute inset-0 bg-cyan-500/10 group-hover:bg-cyan-500/0 transition-colors z-10"></div>
       <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
