@@ -5,8 +5,14 @@ import { homepageProjects } from '../data/homepageProjects';
 import { homepageBlogPosts } from '../data/homepageBlogPosts';
 import ProjectCard from './ui/ProjectCard';
 import BlogPostCard from './ui/BlogPostCard';
+import { Project, BlogPost } from '../types';
 
-const ContentSwitcher: React.FC = () => {
+interface ContentSwitcherProps {
+  onOpenProjectDetail: (project: Project) => void;
+  onOpenBlogDetail: (post: BlogPost) => void;
+}
+
+const ContentSwitcher: React.FC<ContentSwitcherProps> = ({ onOpenProjectDetail, onOpenBlogDetail }) => {
   const { navigateTo } = useNavigation();
   const [activeTab, setActiveTab] = useState<'projects' | 'blog'>('projects');
 
@@ -34,7 +40,7 @@ const ContentSwitcher: React.FC = () => {
           <>
             <div className="grid md:grid-cols-3 gap-8 mb-12">
               {homepageProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
+                <ProjectCard key={project.id} project={project} onClick={() => onOpenProjectDetail(project)} />
               ))}
             </div>
             <div className="flex justify-center">
@@ -50,7 +56,7 @@ const ContentSwitcher: React.FC = () => {
           <>
             <div className="max-w-3xl mx-auto space-y-6 mb-12">
               {homepageBlogPosts.map((post) => (
-                <BlogPostCard key={post.id} post={post} />
+                <BlogPostCard key={post.id} post={post} onClick={() => onOpenBlogDetail(post)} />
               ))}
             </div>
             <div className="flex justify-center">

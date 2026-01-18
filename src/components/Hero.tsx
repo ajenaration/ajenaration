@@ -26,19 +26,14 @@ const Hero: React.FC<HeroProps> = ({ onOpenAboutModal }) => {
           <p className="text-xl text-gray-400 mb-8 leading-relaxed">
             Creative Technologist & Developer Advocate. I bridge the gap between complex engineering and human-centric storytelling.
           </p>
-          <div className="flex flex-col md:flex-row md:flex-wrap gap-4">
-            <button className="flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-8 py-4 rounded-xl transition-all transform hover:-translate-y-1 w-full md:w-auto">
-              View Projects <ChevronRight size={20} />
-            </button>
-            <div className="grid grid-cols-4 md:flex md:items-center gap-2 md:gap-4 px-0 md:px-4">
-              <a href={socialLinks.github} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><Github size={24} /></a>
-              <a href={socialLinks.twitter} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><Twitter size={24} /></a>
-              <a href={socialLinks.linkedin} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><Linkedin size={24} /></a>
-              <a href={socialLinks.instagram} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><Instagram size={24} /></a>
-              <a href={socialLinks.youtube} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><Youtube size={24} /></a>
-              <a href={socialLinks.tiktok} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><TiktokIcon size={24} /></a>
-              <a href={socialLinks.bluesky} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><BlueskyIcon size={24} /></a>
-            </div>
+          <div className="grid grid-cols-4 md:flex md:items-center gap-2 md:gap-4 px-0">
+            <a href={socialLinks.github} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><Github size={24} /></a>
+            <a href={socialLinks.twitter} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><Twitter size={24} /></a>
+            <a href={socialLinks.linkedin} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><Linkedin size={24} /></a>
+            <a href={socialLinks.instagram} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><Instagram size={24} /></a>
+            <a href={socialLinks.youtube} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><Youtube size={24} /></a>
+            <a href={socialLinks.tiktok} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><TiktokIcon size={24} /></a>
+            <a href={socialLinks.bluesky} className="p-2 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 flex justify-center"><BlueskyIcon size={24} /></a>
           </div>
         </div>
         <div className="flex flex-col items-center max-w-lg mx-auto">

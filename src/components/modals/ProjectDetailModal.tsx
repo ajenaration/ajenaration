@@ -13,9 +13,27 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, isOpen
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={onClose}>
-      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+      <style>{`
+        .detail-scrollbar::-webkit-scrollbar {
+          width: 6px;
+        }
+        .detail-scrollbar::-webkit-scrollbar-track {
+          background: rgba(15, 23, 42, 0.2);
+          border-radius: 3px;
+        }
+        .detail-scrollbar::-webkit-scrollbar-thumb {
+          background: #22d3ee;
+          border-radius: 3px;
+          box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
+        }
+        .detail-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: #06b6d4;
+          box-shadow: 0 0 12px rgba(34, 211, 238, 1);
+        }
+      `}</style>
+      <div className="relative w-full max-w-2xl max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
         <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl blur-2xl opacity-20 animate-pulse"></div>
-        <div className="bg-[#0a0a0a] w-full rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden">
+        <div className="bg-[#0a0a0a] w-full rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden flex flex-col max-h-[90vh]">
           {/* Close Button */}
           <button 
             onClick={onClose} 
@@ -25,7 +43,7 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, isOpen
           </button>
 
           {/* Image */}
-          <div className="relative w-full h-80 overflow-hidden bg-gradient-to-b from-cyan-500/10 to-transparent">
+          <div className="relative w-full h-48 overflow-hidden bg-gradient-to-b from-cyan-500/10 to-transparent flex-shrink-0">
             <img 
               src={project.image} 
               alt={project.title}
@@ -35,7 +53,7 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, isOpen
           </div>
 
           {/* Content */}
-          <div className="p-8 space-y-6">
+          <div className="p-8 space-y-6 overflow-y-auto detail-scrollbar flex-1">
             {/* Title and Description */}
             <div>
               <h1 className="text-4xl font-bold mb-4">{project.title}</h1>

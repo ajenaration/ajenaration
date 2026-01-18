@@ -9,8 +9,10 @@ import WorkPage from './pages/WorkPage';
 import AboutModal from './components/modals/AboutModal';
 import TechStackModal from './components/modals/TechStackModal';
 import ResumeModal from './components/modals/ResumeModal';
+import ProjectDetailModal from './components/modals/ProjectDetailModal';
+import BlogPostDetailModal from './components/modals/BlogPostDetailModal';
 import { useNavigation } from './hooks/useNavigation';
-import { ViewType } from './types';
+import { ViewType, Project, BlogPost } from './types';
 import nameAudio from './fullname.mp3';
 
 const App = () => {
@@ -19,6 +21,8 @@ const App = () => {
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
   const [isTechStackModalOpen, setIsTechStackModalOpen] = useState(false);
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
   const [terminalInput, setTerminalInput] = useState('');
 
   useEffect(() => {
@@ -50,13 +54,20 @@ const App = () => {
         />
         
         {currentView === 'home' && (
-          <HomePage onOpenAboutModal={() => setIsAboutModalOpen(true)} />
+          <HomePage 
+            onOpenAboutModal={() => setIsAboutModalOpen(true)}
+            onOpenProjectDetail={setSelectedProject}
+            onOpenBlogDetail={setSelectedBlogPost}
+          />
         )}
         {currentView === 'about' && (
           <AboutPage onNavigate={handleNavigate} />
         )}
         {currentView === 'work' && (
-          <WorkPage />
+          <WorkPage 
+            onOpenProjectDetail={setSelectedProject}
+            onOpenBlogDetail={setSelectedBlogPost}
+          />
         )}
         {currentView === 'sponsorship' && (
           <SponsorshipPage onNavigate={handleNavigate} />
@@ -78,7 +89,10 @@ const App = () => {
 
       <TechStackModal
         isOpen={isTechStackModalOpen}
-        onClose={() => setIsTechStackModalOpen(false)}
+        onClose={() => {
+          setIsTechStackModalOpen(false);
+          setIsAboutModalOpen(true);
+        }}
         terminalInput={terminalInput}
         setTerminalInput={setTerminalInput}
       />
@@ -86,6 +100,18 @@ const App = () => {
       <ResumeModal
         isOpen={isResumeModalOpen}
         onClose={() => setIsResumeModalOpen(false)}
+      />
+
+      <ProjectDetailModal
+        project={selectedProject}
+        isOpen={!!selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+
+      <BlogPostDetailModal
+        post={selectedBlogPost}
+        isOpen={!!selectedBlogPost}
+        onClose={() => setSelectedBlogPost(null)}
       />
     </div>
   );

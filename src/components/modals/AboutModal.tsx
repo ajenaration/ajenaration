@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Volume2, Mail } from 'lucide-react';
+import { X, Volume2, Mail, Download } from 'lucide-react';
 
 interface AboutModalProps {
   isOpen: boolean;
@@ -22,10 +22,28 @@ const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, onOpenTechStac
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={onClose}>
-      <div className="relative w-full max-w-2xl max-h-[90vh] md:max-h-full overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+      <style>{`
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: rgba(15, 23, 42, 0.2);
+          border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: #22d3ee;
+          border-radius: 3px;
+          box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: #06b6d4;
+          box-shadow: 0 0 12px rgba(34, 211, 238, 1);
+        }
+      `}</style>
+      <div className="relative w-full max-w-2xl max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
         <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl blur-2xl opacity-20 animate-pulse"></div>
-        <div className="bg-[#0a0a0a] w-full rounded-2xl border border-white/10 flex flex-col shadow-2xl relative overflow-hidden">
-          <div className="flex items-center justify-between p-4 border-b border-white/10 bg-[#1a1a1a] sticky top-0 z-10">
+        <div className="bg-[#0a0a0a] w-full rounded-2xl border border-white/10 flex flex-col shadow-2xl relative overflow-hidden max-h-[90vh]">
+          <div className="flex items-center justify-between p-4 border-b border-white/10 bg-[#1a1a1a] sticky top-0 z-10 flex-shrink-0">
             <div className="flex items-center gap-4">
               <div className="flex gap-2">
                 <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
@@ -41,7 +59,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, onOpenTechStac
             </div>
             <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white flex-shrink-0"><X size={20} /></button>
           </div>
-          <div className="p-4 md:p-8 space-y-6 md:space-y-12 bg-[#0a0a0a] overflow-y-auto">
+          <div className="p-4 md:p-8 space-y-6 md:space-y-12 bg-[#0a0a0a] overflow-y-auto custom-scrollbar flex-1">
             <div>
               <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
                 I'm Ayana (/ə ˈjenə/) 
@@ -80,7 +98,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, onOpenTechStac
                   href="mailto:collab@ajenaration.com?subject=Media%20Kit%20Request&body=Hi%20Ayana%2C%0A%0AI%27d%20like%20to%20request%20your%20media%20kit!%0A%0AThank%20you%2C"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-bold rounded-xl hover:bg-cyan-400 transition-all w-full md:w-auto text-sm"
                 >
-                  <Mail size={18} /> Request Media Kit
+                  <Download size={18} /> Download Media Kit
                 </a>
                 <a href="mailto:collab@ajenaration.com" className="flex items-center justify-center gap-2 px-6 py-3 bg-white/10 border border-white/10 text-white font-bold rounded-xl hover:bg-white/20 transition-all w-full md:w-auto text-sm">
                   <Mail size={18} /> Email Me

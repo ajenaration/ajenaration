@@ -10,19 +10,19 @@ export const homepageProjects: Project[] = [
     link: "#"
   },
   {
-    id: 4,
-    title: "FlixList",
-    description: "A robust media tracking platform built at MLH hackathon with Python, Flask, Docker, and monitoring with Prometheus & Grafana.",
-    tags: ["Python", "Flask", "Docker", "AWS", "PostgreSQL"],
-    image: "https://csspicker.dev/api/image/?q=streaming+movies+netflix&image_type=photo",
-    link: "https://github.com/ajenaration/flixlist"
+    id: 2,
+    title: "Mobile/Web Inventory Upgrade @ Rogers/Fido",
+    description: "Led comprehensive upgrade of Rogers' mobile and web inventory management systems with enhanced real-time tracking, reconciliation, and order processing capabilities across telecommunications infrastructure.",
+    tags: ["React", "Node.js", "Supply Chain", "Full Stack", "Enterprise Systems"],
+    image: "https://csspicker.dev/api/image/?q=telecommunications+network+infrastructure&image_type=photo",
+    link: "#"
   },
   {
-    id: 11,
-    title: "WarZone",
-    description: "A mathematical model that analyzes the likelihood of conflict between countries using Python and Jupyter.",
-    tags: ["Python", "Jupyter Notebooks", "Data Science"],
-    image: "https://csspicker.dev/api/image/?q=data+visualization+analytics&image_type=photo",
-    link: "https://github.com/ajenaration/warzone"
+    id: 3,
+    title: "Processing @ Brain",
+    description: "A collection of experimental generative art and visualization projects using Processing. Explores dynamic, interactive, and aesthetically striking visuals ideal for music videos and immersive art installations.",
+    tags: ["Processing", "Generative Art", "Creative Coding", "Sound Reactivity"],
+    image: "https://csspicker.dev/api/image/?q=generative+art+abstract+neon&image_type=photo",
+    link: "#"
   }
 ];

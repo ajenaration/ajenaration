@@ -1,29 +1,18 @@
-import React, { useState } from 'react';
+import React from 'react';
 import DraggableCarousel from '../components/DraggableCarousel';
 import ProjectCard from '../components/ui/ProjectCard';
 import BlogPostCard from '../components/ui/BlogPostCard';
-import ProjectDetailModal from '../components/modals/ProjectDetailModal';
-import BlogPostDetailModal from '../components/modals/BlogPostDetailModal';
 import { projects } from '../data/projects';
 import { blogPosts } from '../data/blogPosts';
 import { Code2, BookOpen, Github, Mail } from 'lucide-react';
 import { Project, BlogPost } from '../types';
 
-const WorkPage: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
-  const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
-  const [isBlogModalOpen, setIsBlogModalOpen] = useState(false);
+interface WorkPageProps {
+  onOpenProjectDetail: (project: Project) => void;
+  onOpenBlogDetail: (post: BlogPost) => void;
+}
 
-  const handleProjectClick = (project: Project) => {
-    setSelectedProject(project);
-    setIsProjectModalOpen(true);
-  };
-
-  const handleBlogClick = (post: BlogPost) => {
-    setSelectedPost(post);
-    setIsBlogModalOpen(true);
-  };
+const WorkPage: React.FC<WorkPageProps> = ({ onOpenProjectDetail, onOpenBlogDetail }) => {
   return (
     <main className="min-h-screen">
       {/* Hero Section */}
@@ -65,7 +54,7 @@ const WorkPage: React.FC = () => {
           <div key={project.id} className="flex-shrink-0 w-full md:w-[400px]">
             <ProjectCard 
               project={project} 
-              onClick={() => handleProjectClick(project)}
+              onClick={() => onOpenProjectDetail(project)}
             />
           </div>
         ))}
@@ -76,7 +65,7 @@ const WorkPage: React.FC = () => {
           <div key={post.id} className="flex-shrink-0 w-full md:w-[500px]">
             <BlogPostCard 
               post={post}
-              onClick={() => handleBlogClick(post)}
+              onClick={() => onOpenBlogDetail(post)}
             />
           </div>
         ))}
@@ -101,19 +90,6 @@ const WorkPage: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* Detail Modals */}
-      <ProjectDetailModal 
-        project={selectedProject}
-        isOpen={isProjectModalOpen}
-        onClose={() => setIsProjectModalOpen(false)}
-      />
-      
-      <BlogPostDetailModal 
-        post={selectedPost}
-        isOpen={isBlogModalOpen}
-        onClose={() => setIsBlogModalOpen(false)}
-      />
     </main>
   );
 };
