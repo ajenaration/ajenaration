@@ -23,8 +23,8 @@ export const projects: Project[] = [
     description: "A collection of experimental generative art and visualization projects using Processing. Explores dynamic, interactive, and aesthetically striking visuals ideal for music videos and immersive art installations.",
     tags: ["Processing", "Generative Art", "Creative Coding", "Sound Reactivity"],
     image: "https://csspicker.dev/api/image/?q=generative+art+abstract+neon&image_type=photo",
-    link: "#"
-  },
+    link: "https://github.com/ajenaration/visuals"
+  }
   {
     id: 4,
     title: "Pokéview",
