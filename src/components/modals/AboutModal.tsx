@@ -62,9 +62,9 @@ const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, onOpenTechStac
           <div className="p-4 md:p-8 space-y-6 md:space-y-12 bg-[#0a0a0a] overflow-y-auto custom-scrollbar flex-1">
             <div>
               <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-                I'm Ayana (/ə ˈjenə/) 
+                I'm ajena (/ə ˈjenə/) 
                 <button onClick={onPlayNameAudio} className="inline-flex mx-2 align-middle p-1.5 bg-white/10 rounded-full hover:bg-cyan-500/20 text-cyan-400 transition-colors flex-shrink-0"><Volume2 size={16} /></button>
-                <span className="block md:inline">Nithey, a Production Engineer based at the intersection of hardware and software.</span>
+                <span className="block md:inline">, a Production Engineer based at the intersection of hardware and software.</span>
               </h3>
               <p className="text-sm md:text-base text-gray-400 leading-relaxed">
                 My work focuses on making complex technology accessible through storytelling and interactive media. My journey in tech is fueled by curiosity, creativity, and a relentless pursuit of knowledge. I'm a passionate technologist driven by the desire to build meaningful connections and foster innovation within developer communities.

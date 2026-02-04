@@ -38,7 +38,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="p-8 space-y-12 bg-[#0a0a0a]">
             <div>
               <h3 className="text-xl font-bold mb-2 text-white">
-                I'm Ajena (/ə ˈjenə/) 
+                I'm ajena (/ə ˈjenə/) 
                 <button 
                   onClick={playNameAudio}
                   className="inline-flex mx-2 align-middle p-1.5 bg-white/10 rounded-full hover:bg-cyan-500/20 text-cyan-400 transition-colors"

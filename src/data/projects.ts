@@ -24,7 +24,7 @@ export const projects: Project[] = [
     tags: ["Processing", "Generative Art", "Creative Coding", "Sound Reactivity"],
     image: "https://csspicker.dev/api/image/?q=generative+art+abstract+neon&image_type=photo",
     link: "https://github.com/ajenaration/visuals"
-  }
+  },
   {
     id: 4,
     title: "Pokéview",
