@@ -38,7 +38,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="p-8 space-y-12 bg-[#0a0a0a]">
             <div>
               <h3 className="text-xl font-bold mb-2 text-white">
-                I'm Ayana (/ə ˈjenə/) 
+                I'm Ajena (/ə ˈjenə/) 
                 <button 
                   onClick={playNameAudio}
                   className="inline-flex mx-2 align-middle p-1.5 bg-white/10 rounded-full hover:bg-cyan-500/20 text-cyan-400 transition-colors"
@@ -46,7 +46,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 >
                   <Volume2 size={16} />
                 </button>
-                Nithey, a Production Engineer based at the intersection of hardware and software.
+                , a Production Engineer based at the intersection of hardware and software.
               </h3>
               <p className="text-gray-400 leading-relaxed">
                 My work focuses on making complex technology accessible through storytelling and interactive media. My journey in tech is fueled by curiosity, creativity, and a relentless pursuit of knowledge. I'm a passionate technologist driven by the desire to build meaningful connections and foster innovation within developer communities. 
