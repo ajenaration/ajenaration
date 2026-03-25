@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import SponsorshipPage from './pages/SponsorshipPage';
 import WorkPage from './pages/WorkPage';
+import DexdPage from './pages/DexdPage';
 import AboutModal from './components/modals/AboutModal';
 import TechStackModal from './components/modals/TechStackModal';
 import ResumeModal from './components/modals/ResumeModal';
@@ -44,37 +45,43 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-gray-100 font-sans selection:bg-cyan-500 selection:text-white">
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-40">
-        <GenerativeArt />
-      </div>
-      <div className="relative z-10">
-        <Navigation 
-          currentView={currentView} 
-          onOpenResume={() => setIsResumeModalOpen(true)}
-        />
-        
-        {currentView === 'home' && (
-          <HomePage 
-            onOpenAboutModal={() => setIsAboutModalOpen(true)}
-            onOpenProjectDetail={setSelectedProject}
-            onOpenBlogDetail={setSelectedBlogPost}
-          />
-        )}
-        {currentView === 'about' && (
-          <AboutPage onNavigate={handleNavigate} />
-        )}
-        {currentView === 'work' && (
-          <WorkPage 
-            onOpenProjectDetail={setSelectedProject}
-            onOpenBlogDetail={setSelectedBlogPost}
-          />
-        )}
-        {currentView === 'sponsorship' && (
-          <SponsorshipPage onNavigate={handleNavigate} />
-        )}
-        
-        <Footer />
-      </div>
+      {currentView === 'dexd' ? (
+        <DexdPage />
+      ) : (
+        <>
+          <div className="fixed inset-0 z-0 pointer-events-none opacity-40">
+            <GenerativeArt />
+          </div>
+          <div className="relative z-10">
+            <Navigation 
+              currentView={currentView} 
+              onOpenResume={() => setIsResumeModalOpen(true)}
+            />
+            
+            {currentView === 'home' && (
+              <HomePage 
+                onOpenAboutModal={() => setIsAboutModalOpen(true)}
+                onOpenProjectDetail={setSelectedProject}
+                onOpenBlogDetail={setSelectedBlogPost}
+              />
+            )}
+            {currentView === 'about' && (
+              <AboutPage onNavigate={handleNavigate} />
+            )}
+            {currentView === 'work' && (
+              <WorkPage 
+                onOpenProjectDetail={setSelectedProject}
+                onOpenBlogDetail={setSelectedBlogPost}
+              />
+            )}
+            {currentView === 'sponsorship' && (
+              <SponsorshipPage onNavigate={handleNavigate} />
+            )}
+            
+            <Footer />
+          </div>
+        </>
+      )}
 
       {/* Modals */}
       <AboutModal
