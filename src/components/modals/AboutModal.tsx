@@ -21,45 +21,14 @@ const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, onOpenTechStac
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={onClose}>
-      <style>{`
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: rgba(15, 23, 42, 0.2);
-          border-radius: 3px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: #22d3ee;
-          border-radius: 3px;
-          box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #06b6d4;
-          box-shadow: 0 0 12px rgba(34, 211, 238, 1);
-        }
-      `}</style>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm about-modal-overlay" onClick={onClose}>
       <div className="relative w-full max-w-2xl max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
-        <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl blur-2xl opacity-20 animate-pulse"></div>
-        <div className="bg-[#0a0a0a] w-full rounded-2xl border border-white/10 flex flex-col shadow-2xl relative overflow-hidden max-h-[90vh]">
-          <div className="flex items-center justify-between p-4 border-b border-white/10 bg-[#1a1a1a] sticky top-0 z-10 flex-shrink-0">
-            <div className="flex items-center gap-4">
-              <div className="flex gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
-              </div>
-              <div className="font-mono text-xs md:text-sm flex items-center gap-2">
-                <span className="text-green-400">➜</span>
-                <span className="text-cyan-400">~</span>
-                <span className="text-white">sudo whoami</span>
-                <span className="animate-blink w-2 h-4 bg-gray-400 block"></span>
-              </div>
-            </div>
-            <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white flex-shrink-0"><X size={20} /></button>
+        <div className="about-modal-window bg-[#0a0a0a] w-full rounded-2xl border border-white/10 flex flex-col shadow-2xl relative overflow-hidden max-h-[90vh]">
+          <div className="about-modal-header flex items-center justify-between p-4 border-b border-white/10 bg-[#1a1a1a] sticky top-0 z-10 flex-shrink-0">
+            <p className="about-modal-title">About Ayana</p>
+            <button onClick={onClose} aria-label="Close about dialog" className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white flex-shrink-0"><X size={20} /></button>
           </div>
-          <div className="p-4 md:p-8 space-y-6 md:space-y-12 bg-[#0a0a0a] overflow-y-auto custom-scrollbar flex-1">
+          <div className="about-modal-body p-4 md:p-8 space-y-6 md:space-y-12 bg-[#0a0a0a] overflow-y-auto custom-scrollbar flex-1">
             <div>
               <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
                 I'm ajena (/ə ˈjenə/) 

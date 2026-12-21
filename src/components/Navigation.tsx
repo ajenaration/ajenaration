@@ -30,22 +30,22 @@ const Navigation: React.FC<NavigationProps> = ({ currentView, onOpenResume }) =>
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="/" onClick={(e) => { e.preventDefault(); navigateTo('home'); }} className="flex items-center gap-2 font-bold text-xl tracking-tighter">
-          <WaveIcon size={28} className="text-cyan-400" />
-          <span className="font-accent font-normal text-2xl">ajenaration</span>
+    <nav className={`site-nav ${currentView === 'home' ? 'site-nav--editorial' : ''}`}>
+      <div className="site-nav__inner">
+        <a href="/" onClick={(e) => { e.preventDefault(); navigateTo('home'); }} className="site-nav__brand">
+          <WaveIcon size={24} className="site-nav__mark" />
+          <span>ajenaration</span>
         </a>
         
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
-          <button onClick={() => navigateTo('home')} className={`hover:text-cyan-400 transition-colors ${currentView === 'home' ? 'text-cyan-400' : ''}`}>Home</button>
-          <button onClick={() => navigateTo('about')} className={`hover:text-cyan-400 transition-colors ${currentView === 'about' ? 'text-cyan-400' : ''}`}>About</button>
-          <button onClick={() => navigateTo('work')} className={`hover:text-cyan-400 transition-colors ${currentView === 'work' ? 'text-cyan-400' : ''}`}>Work</button>
-          <button onClick={() => navigateTo('sponsorship')} className={`hover:text-cyan-400 transition-colors ${currentView === 'sponsorship' ? 'text-cyan-400' : ''}`}>Sponsorship</button>
+        <div className="site-nav__links">
+          <button onClick={() => navigateTo('home')} className={`site-nav__link ${currentView === 'home' ? 'is-active' : ''}`}>Home</button>
+          <button onClick={() => navigateTo('about')} className={`site-nav__link ${currentView === 'about' ? 'is-active' : ''}`}>About</button>
+          <button onClick={() => navigateTo('work')} className={`site-nav__link ${currentView === 'work' ? 'is-active' : ''}`}>Work</button>
+          <button onClick={() => navigateTo('sponsorship')} className={`site-nav__link ${currentView === 'sponsorship' ? 'is-active' : ''}`}>Sponsorship</button>
           <button 
             onClick={onOpenResume}
-            className="bg-white text-black px-4 py-2 rounded-full hover:bg-cyan-400 transition-all duration-300"
+            className="site-nav__hire"
           >
             Hire Me
           </button>
@@ -53,7 +53,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentView, onOpenResume }) =>
 
         {/* Mobile Menu Button */}
         <button 
-          className="md:hidden p-2 text-gray-400 hover:text-cyan-400 transition-colors"
+          className="site-nav__menu-toggle"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isMobileMenuOpen}
@@ -65,35 +65,35 @@ const Navigation: React.FC<NavigationProps> = ({ currentView, onOpenResume }) =>
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div id="mobile-navigation" className="md:hidden bg-[#0a0a0a]/95 border-t border-white/10">
-          <div className="px-6 py-4 space-y-4 flex flex-col">
+        <div id="mobile-navigation" className="site-nav__mobile">
+          <div className="site-nav__mobile-inner">
             <button 
               onClick={() => handleMenuClick(() => navigateTo('home'))} 
-              className={`text-left py-2 transition-colors ${currentView === 'home' ? 'text-cyan-400' : 'text-gray-400 hover:text-cyan-400'}`}
+              className={`site-nav__mobile-link ${currentView === 'home' ? 'is-active' : ''}`}
             >
               Home
             </button>
             <button 
               onClick={() => handleMenuClick(() => navigateTo('about'))} 
-              className={`text-left py-2 transition-colors ${currentView === 'about' ? 'text-cyan-400' : 'text-gray-400 hover:text-cyan-400'}`}
+              className={`site-nav__mobile-link ${currentView === 'about' ? 'is-active' : ''}`}
             >
               About
             </button>
             <button 
               onClick={() => handleMenuClick(() => navigateTo('work'))} 
-              className={`text-left py-2 transition-colors ${currentView === 'work' ? 'text-cyan-400' : 'text-gray-400 hover:text-cyan-400'}`}
+              className={`site-nav__mobile-link ${currentView === 'work' ? 'is-active' : ''}`}
             >
               Work
             </button>
             <button 
               onClick={() => handleMenuClick(() => navigateTo('sponsorship'))} 
-              className={`text-left py-2 transition-colors ${currentView === 'sponsorship' ? 'text-cyan-400' : 'text-gray-400 hover:text-cyan-400'}`}
+              className={`site-nav__mobile-link ${currentView === 'sponsorship' ? 'is-active' : ''}`}
             >
               Sponsorship
             </button>
             <button 
               onClick={() => { handleMenuClick(onOpenResume); }}
-              className="bg-white text-black px-4 py-2 rounded-full hover:bg-cyan-400 transition-all duration-300 font-medium w-full"
+              className="site-nav__hire site-nav__hire--mobile"
             >
               Hire Me
             </button>

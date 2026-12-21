@@ -1,24 +1,31 @@
 import React from 'react';
-import { Star } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { sponsors } from '../data/socialLinks';
+import { useNavigation } from '../hooks/useNavigation';
 
-const SponsorshipBanner = () => (
-  <section id="sponsorship" className="py-12 border-t-2 border-b-2 border-cyan-500/60 relative overflow-hidden shadow-[0_0_20px_rgba(34,211,238,0.3),inset_0_0_20px_rgba(34,211,238,0.1)]">
-    <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-transparent to-blue-500/5 pointer-events-none"></div>
-    <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
-      <div className="flex items-center gap-4 shrink-0">
-        <Star className="text-yellow-400 fill-yellow-400" />
-        <p className="text-lg font-medium">Trusted by industry leaders for hardware reviews & technical advocacy.</p>
-      </div>
-      <div className="w-full md:w-1/2 overflow-hidden relative marquee-mask">
-        <div className="flex gap-8 animate-scroll whitespace-nowrap w-max opacity-50 grayscale hover:grayscale-0 transition-all">
-          {[...sponsors, ...sponsors, ...sponsors, ...sponsors].map((sponsor, index) => (
-            <span key={index} className="font-semibold text-sm tracking-wider">{sponsor}</span>
-          ))}
+const SponsorshipBanner = () => {
+  const { navigateTo } = useNavigation();
+
+  return (
+    <section id="sponsorship" className="partner-strip">
+      <div className="partner-strip__inner">
+        <div className="partner-strip__intro">
+          <p className="partner-strip__eyebrow">Past collaborators</p>
+          <p className="partner-strip__copy">Technical stories, hardware, and developer tools.</p>
+          <button type="button" onClick={() => navigateTo('sponsorship')} className="partner-strip__link">
+            Partnership details <ArrowUpRight size={15} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="partner-strip__marquee marquee-mask" aria-label={`Previous partners: ${sponsors.join(', ')}`}>
+          <div className="partner-strip__track animate-scroll" aria-hidden="true">
+            {[...sponsors, ...sponsors].map((sponsor, index) => (
+              <span key={`${sponsor}-${index}`}>{sponsor}</span>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default SponsorshipBanner;

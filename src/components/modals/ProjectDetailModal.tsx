@@ -12,28 +12,9 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, isOpen
   if (!isOpen || !project) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={onClose}>
-      <style>{`
-        .detail-scrollbar::-webkit-scrollbar {
-          width: 6px;
-        }
-        .detail-scrollbar::-webkit-scrollbar-track {
-          background: rgba(15, 23, 42, 0.2);
-          border-radius: 3px;
-        }
-        .detail-scrollbar::-webkit-scrollbar-thumb {
-          background: #22d3ee;
-          border-radius: 3px;
-          box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
-        }
-        .detail-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #06b6d4;
-          box-shadow: 0 0 12px rgba(34, 211, 238, 1);
-        }
-      `}</style>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm project-detail-modal-overlay" onClick={onClose}>
       <div className="relative w-full max-w-2xl max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
-        <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl blur-2xl opacity-20 animate-pulse"></div>
-        <div className="bg-[#0a0a0a] w-full rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="project-detail-modal-window bg-[#0a0a0a] w-full rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden flex flex-col max-h-[90vh]">
           {/* Close Button */}
           <button 
             onClick={onClose} 
@@ -44,13 +25,13 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, isOpen
           </button>
 
           {/* Image */}
-          <div className="relative w-full h-48 overflow-hidden bg-gradient-to-b from-cyan-500/10 to-transparent flex-shrink-0">
+          <div className="project-detail-modal-image relative w-full h-48 overflow-hidden flex-shrink-0">
             <img 
               src={project.image} 
               alt={project.title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent"></div>
+            <div className="project-detail-modal-image-gradient absolute inset-0"></div>
           </div>
 
           {/* Content */}

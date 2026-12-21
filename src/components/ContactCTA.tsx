@@ -1,21 +1,25 @@
 import React from 'react';
-import { Mail, Coffee } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
+import { useNavigation } from '../hooks/useNavigation';
 
 const ContactCTA: React.FC = () => {
+  const { navigateTo } = useNavigation();
+
   return (
-    <section className="py-20 px-6 bg-gradient-to-b from-transparent to-cyan-950/20">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl font-bold mb-6">Let's build something legendary.</h2>
-        <p className="text-xl text-gray-400 mb-10">
-          Looking for a technical speaker, hardware reviewer, or a developer advocate to grow your community?
+    <section className="contact-cta">
+      <div className="contact-cta__panel">
+        <p className="contact-cta__eyebrow">Next chapter</p>
+        <h2>Let’s make good technology easier to understand.</h2>
+        <p>
+          I’m looking for a full-time Developer Advocate role and thoughtful partnerships around developer tools and computer setups.
         </p>
-        <div className="flex flex-col md:flex-row justify-center gap-4">
-          <a href="mailto:collab@ajenaration.com" className="flex items-center justify-center gap-2 bg-white text-black font-bold px-8 py-4 rounded-xl hover:bg-cyan-400 transition-all">
-            <Mail size={20} /> Let's collab
+        <div className="contact-cta__actions">
+          <a href="mailto:collab@ajenaration.com" className="editorial-button editorial-button--light">
+            <Mail size={17} aria-hidden="true" /> Start a conversation
           </a>
-          <a href="https://buymeacoffee.com/ajena" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-white/10 border border-white/10 text-gray-100 font-bold px-8 py-4 rounded-xl hover:bg-white/20 transition-all">
-            <Coffee size={20} /> Support me
-          </a>
+          <button type="button" onClick={() => navigateTo('sponsorship')} className="contact-cta__link">
+            Sponsorships &amp; collaborations <ArrowUpRight size={16} aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

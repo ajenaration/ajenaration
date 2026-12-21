@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import GenerativeArt from './components/GenerativeArt';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -44,14 +43,11 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-gray-100 font-sans selection:bg-cyan-500 selection:text-white">
+    <div className={currentView === 'home' ? 'site-shell editorial-home min-h-screen' : 'site-shell min-h-screen bg-[#0a0a0a] text-gray-100 font-sans selection:bg-cyan-500 selection:text-white'}>
       {currentView === 'atom' ? (
         <AtomPage />
       ) : (
         <>
-          <div className="fixed inset-0 z-0 pointer-events-none opacity-40">
-            <GenerativeArt />
-          </div>
           <div className="relative z-10">
             <Navigation 
               currentView={currentView} 
