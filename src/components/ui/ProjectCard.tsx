@@ -8,9 +8,10 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) => (
-  <div 
+  <button
+    type="button"
     onClick={onClick}
-    className="group relative bg-[#1a1a1a] border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all cursor-pointer"
+    className="group relative w-full text-left bg-[#1a1a1a] border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 transition-all cursor-pointer"
   >
     <div className="h-48 overflow-hidden">
       <div className="absolute inset-0 bg-cyan-500/10 group-hover:bg-cyan-500/0 transition-colors z-10"></div>
@@ -25,7 +26,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) => (
       <h3 className="text-xl font-bold mb-2 group-hover:text-cyan-400 transition-colors flex items-center gap-2">{project.title} <ExternalLink size={16} className="opacity-0 group-hover:opacity-100 transition-opacity" /></h3>
       <p className="text-gray-400 text-sm leading-relaxed">{project.description}</p>
     </div>
-  </div>
+  </button>
 );
 
 export default ProjectCard;

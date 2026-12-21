@@ -8,9 +8,10 @@ interface BlogPostCardProps {
 }
 
 const BlogPostCard: React.FC<BlogPostCardProps> = ({ post, onClick }) => (
-  <div 
+  <button
+    type="button"
     onClick={onClick}
-    className="block group p-6 bg-[#1a1a1a] border border-white/10 rounded-2xl hover:border-cyan-500/50 transition-all cursor-pointer"
+    className="block w-full text-left group p-6 bg-[#1a1a1a] border border-white/10 rounded-2xl hover:border-cyan-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 transition-all cursor-pointer"
   >
     <div className="flex justify-between items-start mb-4">
       <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">{post.platform}</span>
@@ -21,7 +22,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post, onClick }) => (
     <div className="flex items-center gap-2 text-sm font-bold text-white group-hover:text-cyan-400 transition-colors">
       Read Article <ChevronRight size={16} />
     </div>
-  </div>
+  </button>
 );
 
 export default BlogPostCard;

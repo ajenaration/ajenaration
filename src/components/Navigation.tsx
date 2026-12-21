@@ -55,6 +55,9 @@ const Navigation: React.FC<NavigationProps> = ({ currentView, onOpenResume }) =>
         <button 
           className="md:hidden p-2 text-gray-400 hover:text-cyan-400 transition-colors"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -62,7 +65,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentView, onOpenResume }) =>
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-[#0a0a0a]/95 border-t border-white/10">
+        <div id="mobile-navigation" className="md:hidden bg-[#0a0a0a]/95 border-t border-white/10">
           <div className="px-6 py-4 space-y-4 flex flex-col">
             <button 
               onClick={() => handleMenuClick(() => navigateTo('home'))} 
