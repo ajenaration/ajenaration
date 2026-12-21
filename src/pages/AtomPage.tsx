@@ -1,26 +1,38 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
-interface Rxzz {
+interface AtomInsight {
   category: string;
-  rxzz: string;
+  text: string;
   timestamp?: string;
 }
 
-const DexdPage: React.FC = () => {
+interface AtomInsightResponse {
+  success: boolean;
+  insights: AtomInsight[];
+}
+
+const AtomPage: React.FC = () => {
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = 'Atom | Generative Particle Study';
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
+
   const containerRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
-  const particlesRef = useRef<THREE.Points | null>(null);
   const visualStatesRef = useRef<any[]>([]);
   const currentVisualIndexRef = useRef(0);
   const isTransitioningRef = useRef(false);
   const morphProgressRef = useRef(0);
   const timeRef = useRef(0);
-  const [currentShape, setCurrentShape] = useState('BUILD');
+  const [currentShape, setCurrentShape] = useState('ATOM');
   const [isLoading, setIsLoading] = useState(false);
-  const [currentRxzz, setCurrentRxzz] = useState<Rxzz | null>(null);
+  const [currentInsight, setCurrentInsight] = useState<AtomInsight | null>(null);
+  const [generationError, setGenerationError] = useState<string | null>(null);
   const animationFrameRef = useRef<number>();
 
   // Initialize Three.js scene
@@ -29,7 +41,6 @@ const DexdPage: React.FC = () => {
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0a0a0a);
-    sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(
       60,
@@ -42,7 +53,7 @@ const DexdPage: React.FC = () => {
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    containerRef.current.appendChild(renderer.domElement);
+    containerRef.current.replaceChildren(renderer.domElement);
     rendererRef.current = renderer;
 
     // Lighting
@@ -59,7 +70,7 @@ const DexdPage: React.FC = () => {
 
     // Create visual states
     const visualStates = [
-      createWHMISExplosion(),
+      createAtom(),
       createFixedGearBike(),
       createDeadliftMan(),
       createCoffeeMan(),
@@ -72,7 +83,7 @@ const DexdPage: React.FC = () => {
     // Pad all states to same length
     const paddedStates = visualStates.map((state) => {
       while (state.length < maxParticles) {
-        state.push({ ...state[state.length % state.length] });
+        state.push({ ...state[0] });
       }
       return state;
     });
@@ -106,8 +117,8 @@ const DexdPage: React.FC = () => {
     });
 
     const particles = new THREE.Points(geometry, material);
+    particles.scale.setScalar(Math.min(1, camera.aspect / 0.8));
     scene.add(particles);
-    particlesRef.current = particles;
 
     // Animation loop
     const animate = () => {
@@ -183,6 +194,7 @@ const DexdPage: React.FC = () => {
       cameraRef.current.aspect = window.innerWidth / window.innerHeight;
       cameraRef.current.updateProjectionMatrix();
       rendererRef.current.setSize(window.innerWidth, window.innerHeight);
+      particles.scale.setScalar(Math.min(1, cameraRef.current.aspect / 0.8));
     };
 
     window.addEventListener('resize', handleResize);
@@ -195,33 +207,38 @@ const DexdPage: React.FC = () => {
       renderer.dispose();
       geometry.dispose();
       material.dispose();
-      containerRef.current?.removeChild(renderer.domElement);
+      renderer.domElement.remove();
     };
   }, []);
 
   const updateShapeLabel = () => {
-    const shapes = ['BUILD', 'DESTROY', 'PEDAL', 'FUEL', 'CODE', 'HEART'];
+    const shapes = ['ATOM', 'FIXED GEAR', 'DEADLIFT', 'COFFEE', 'CODE', 'HEART'];
     setCurrentShape(shapes[currentVisualIndexRef.current]);
   };
 
-  const handleTransform = async () => {
+  const handleMorph = async () => {
     if (isTransitioningRef.current || isLoading) return;
 
     isTransitioningRef.current = true;
     morphProgressRef.current = 0;
+    setGenerationError(null);
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/generate-rxzz?count=1');
-      const data = await response.json();
+      const response = await fetch('/api/generate-atom-insight?count=1');
+      if (!response.ok) {
+        throw new Error(`Insight request failed with status ${response.status}`);
+      }
+      const data: AtomInsightResponse = await response.json();
 
-      if (data.success && data.rxzz && data.rxzz.length > 0) {
-        setCurrentRxzz(data.rxzz[0]);
+      if (data.success && Array.isArray(data.insights) && data.insights.length > 0) {
+        setCurrentInsight(data.insights[0]);
       } else {
-        console.error('Failed to generate rxzz');
+        throw new Error('The insight service returned no content');
       }
     } catch (error) {
-      console.error('Error generating rxzz:', error);
+      console.error('Error generating Atom insight:', error);
+      setGenerationError('Could not generate an insight. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -230,58 +247,32 @@ const DexdPage: React.FC = () => {
   return (
     <div className="w-full h-screen bg-[#0a0a0a] text-white overflow-hidden">
       {/* Three.js Canvas Container */}
-      <div ref={containerRef} className="absolute inset-0" />
+      <div ref={containerRef} role="img" aria-label="Animated 3D particle forms" className="absolute inset-0" />
 
-      {/* Kernel Panic Text (shows on heart) */}
-      {currentVisualIndexRef.current === 5 && !isTransitioningRef.current && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div
-            className="font-mono text-red-600 text-center text-lg text-shadow"
-            style={{
-              textShadow: '0 0 10px rgb(255, 0, 0)',
-              whiteSpace: 'pre',
-              lineHeight: '1.6',
-            }}
-          >
-            {`KERNEL PANIC - NOT SYNCING
-FATAL EXCEPTION 0x000000ED
-UNMOUNTABLE_BOOT_VOLUME
-
-*** STOP: 0xC000021A {Fatal System Error}
-The initial session process terminated unexpectedly
-
-Technical information:
-*** STOP: 0x000000ED (0x80F128D0, 0xC000009C, 0x00000000, 0x00000000)
-UNMOUNTABLE_HEART_VOLUME
-
-Beginning dump of physical memory
-Physical memory dump complete.
-Contact your system administrator or technical support group for further assistance.
-
-Stack trace:
-  love.sys       +0x4E4C
-  feelings.dll   +0xBAD1DEA
-  attachment.exe +0xC0FFEE
-  emotions.sys   CRITICAL_FAILURE
-  
-SYSTEM HALTED`}
-          </div>
+      <header className="fixed top-0 left-0 right-0 z-10 flex items-start justify-between gap-4 px-6 py-5 sm:px-10">
+        <div>
+          <p className="font-mono text-sm tracking-[0.3em] text-red-500">ATOM / PARTICLE STUDY</p>
+          <p className="mt-1 text-xs text-gray-400">Procedural forms in Three.js · Claude-generated reflections</p>
         </div>
-      )}
+        <a href="/" className="shrink-0 rounded border border-white/20 px-3 py-2 text-sm text-gray-300 transition-colors hover:border-red-500 hover:text-white">
+          Portfolio
+        </a>
+      </header>
 
       {/* UI Controls */}
       <div
-        className="fixed bottom-80 left-0 right-0 px-10 py-6 bg-black bg-opacity-92 border-t-2 border-b-2 border-red-600 z-10"
+        className="fixed bottom-40 sm:bottom-80 left-0 right-0 px-4 py-4 sm:px-10 sm:py-6 bg-black bg-opacity-92 border-t-2 border-b-2 border-red-600 z-10"
         style={{ borderTopWidth: '3px', borderBottomWidth: '3px' }}
       >
-        <div className="flex justify-center items-center gap-10 flex-wrap">
-          <div className="text-white text-lg font-bold tracking-widest">
+        <div className="flex justify-center items-center gap-5 sm:gap-10 flex-wrap">
+          <div aria-live="polite" className="text-white text-lg font-bold tracking-widest">
             Current: <span className="text-red-600">{currentShape}</span>
           </div>
           <button
-            onClick={handleTransform}
+            type="button"
+            onClick={handleMorph}
             disabled={isLoading}
-            className="px-10 py-4 text-lg font-bold uppercase tracking-widest bg-white text-black border-2 border-white rounded transition-all duration-300 hover:bg-red-600 hover:text-white hover:border-red-600 hover:shadow-lg disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed disabled:border-gray-600"
+            className="px-6 py-3 sm:px-10 sm:py-4 text-sm sm:text-lg font-bold uppercase tracking-widest bg-white text-black border-2 border-white rounded transition-all duration-300 hover:bg-red-600 hover:text-white hover:border-red-600 hover:shadow-lg disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed disabled:border-gray-600"
             style={{
               transition: 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
             }}
@@ -297,22 +288,26 @@ SYSTEM HALTED`}
               e.currentTarget.style.boxShadow = 'none';
             }}
           >
-            {isLoading ? 'GENERATING...' : 'DESTROY'}
+            {isLoading ? 'GENERATING INSIGHT...' : 'MORPH + GENERATE INSIGHT'}
           </button>
         </div>
       </div>
 
-      {/* Rxzz Display */}
+      {/* Claude-generated insight */}
       <div
-        className="fixed bottom-0 left-0 right-0 h-80 px-10 py-8 bg-black bg-opacity-99 border-t-2 border-red-600 overflow-y-auto z-9"
+        className="fixed bottom-0 left-0 right-0 h-40 sm:h-80 px-4 py-4 sm:px-10 sm:py-8 bg-black bg-opacity-99 border-t-2 border-red-600 overflow-y-auto z-9"
         style={{ borderTopWidth: '3px' }}
       >
         <div className="flex items-center justify-center h-full">
           {isLoading ? (
             <div className="text-red-600 text-center font-mono text-lg tracking-widest animate-pulse">
-              Generating rxzz...
+              Generating insight...
             </div>
-          ) : currentRxzz ? (
+          ) : generationError ? (
+            <div role="status" className="text-red-400 text-center font-mono text-sm tracking-wide">
+              {generationError}
+            </div>
+          ) : currentInsight ? (
             <div
               className="bg-gradient-to-br from-red-600 from-20% to-red-900 to-80% border-2 border-red-600 p-9 rounded text-center max-w-3xl"
               style={{
@@ -321,15 +316,15 @@ SYSTEM HALTED`}
               }}
             >
               <div className="text-red-300 text-sm uppercase tracking-widest mb-4 font-bold opacity-95">
-                ✦ {currentRxzz.category.replace(/_/g, ' ')} ✦
+                ✦ {currentInsight.category.replace(/_/g, ' ')} ✦
               </div>
               <div className="text-white text-xl italic font-light leading-relaxed">
-                "{currentRxzz.rxzz}"
+                "{currentInsight.text}"
               </div>
             </div>
           ) : (
-            <div className="text-gray-500 text-center font-mono text-lg tracking-widest">
-              Click DESTROY to generate rxzz
+            <div className="text-gray-500 text-center font-mono text-base tracking-wide">
+              Morph the particles to generate a Claude insight
             </div>
           )}
         </div>
@@ -351,285 +346,42 @@ SYSTEM HALTED`}
   );
 };
 
-// Helper functions (from original dexd.jsx)
+// Helper functions for procedural particle forms
 function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-function createDetailedChar(
-  char: string,
-  x: number,
-  y: number,
-  rotation: number,
-  scale: number
-): any[] {
-  const particles: any[] = [];
-  const density = 12;
-
-  const charShapes: Record<string, any[]> = {
-    B: [
-      { x: 0, y: -0.5, x2: 0, y2: 0.5 },
-      { x: 0, y: 0.5, x2: 0.3, y2: 0.4 },
-      { x: 0.3, y: 0.4, x2: 0.3, y2: 0.3 },
-      { x: 0.3, y: 0.3, x2: 0, y2: 0.05 },
-      { x: 0, y: 0.05, x2: 0.3, y2: -0.1 },
-      { x: 0.3, y: -0.1, x2: 0.3, y2: -0.35 },
-      { x: 0.3, y: -0.35, x2: 0, y2: -0.5 },
-    ],
-    U: [
-      { x: 0, y: 0.5, x2: 0, y2: -0.3 },
-      { x: 0, y: -0.3, x2: 0.15, y2: -0.5 },
-      { x: 0.15, y: -0.5, x2: 0.3, y2: -0.3 },
-      { x: 0.3, y: -0.3, x2: 0.3, y2: 0.5 },
-    ],
-    I: [
-      { x: 0, y: -0.5, x2: 0, y2: 0.5 },
-      { x: -0.15, y: 0.5, x2: 0.15, y2: 0.5 },
-      { x: -0.15, y: -0.5, x2: 0.15, y2: -0.5 },
-    ],
-    L: [
-      { x: 0, y: 0.5, x2: 0, y2: -0.5 },
-      { x: 0, y: -0.5, x2: 0.35, y2: -0.5 },
-    ],
-    D: [
-      { x: 0, y: -0.5, x2: 0, y2: 0.5 },
-      { x: 0, y: 0.5, x2: 0.25, y2: 0.4 },
-      { x: 0.25, y: 0.4, x2: 0.35, y2: 0.1 },
-      { x: 0.35, y: 0.1, x2: 0.35, y2: -0.1 },
-      { x: 0.35, y: -0.1, x2: 0.25, y2: -0.4 },
-      { x: 0.25, y: -0.4, x2: 0, y2: -0.5 },
-    ],
-    E: [
-      { x: 0, y: -0.5, x2: 0, y2: 0.5 },
-      { x: 0, y: 0.5, x2: 0.35, y2: 0.5 },
-      { x: 0, y: 0, x2: 0.3, y2: 0 },
-      { x: 0, y: -0.5, x2: 0.35, y2: -0.5 },
-    ],
-    S: [
-      { x: 0.3, y: 0.5, x2: 0, y2: 0.5 },
-      { x: 0, y: 0.5, x2: 0, y2: 0.1 },
-      { x: 0, y: 0.1, x2: 0.3, y2: 0.1 },
-      { x: 0.3, y: 0.1, x2: 0.3, y2: -0.5 },
-      { x: 0.3, y: -0.5, x2: 0, y2: -0.5 },
-    ],
-    T: [
-      { x: -0.25, y: 0.5, x2: 0.25, y2: 0.5 },
-      { x: 0, y: 0.5, x2: 0, y2: -0.5 },
-    ],
-    R: [
-      { x: 0, y: -0.5, x2: 0, y2: 0.5 },
-      { x: 0, y: 0.5, x2: 0.3, y2: 0.4 },
-      { x: 0.3, y: 0.4, x2: 0.3, y2: 0.1 },
-      { x: 0.3, y: 0.1, x2: 0, y2: 0 },
-      { x: 0, y: 0, x2: 0.3, y2: -0.5 },
-    ],
-    O: [
-      { x: 0.15, y: 0.5, x2: 0.3, y2: 0.3 },
-      { x: 0.3, y: 0.3, x2: 0.3, y2: -0.3 },
-      { x: 0.3, y: -0.3, x2: 0.15, y2: -0.5 },
-      { x: 0.15, y: -0.5, x2: 0, y2: -0.3 },
-      { x: 0, y: -0.3, x2: 0, y2: 0.3 },
-      { x: 0, y: 0.3, x2: 0.15, y2: 0.5 },
-    ],
-    Y: [
-      { x: -0.25, y: 0.5, x2: 0, y2: 0.1 },
-      { x: 0.25, y: 0.5, x2: 0, y2: 0.1 },
-      { x: 0, y: 0.1, x2: 0, y2: -0.5 },
-    ],
-    '/': [{ x: -0.15, y: -0.5, x2: 0.15, y2: 0.5 }],
-  };
-
-  const shape = charShapes[char];
-  if (!shape) return particles;
-
-  shape.forEach((line) => {
-    for (let i = 0; i < density; i++) {
-      const t = i / density;
-      const localX = (line.x + (line.x2 - line.x) * t) * scale;
-      const localY = (line.y + (line.y2 - line.y) * t) * scale;
-
-      const jitterX = localX + (Math.random() - 0.5) * 0.05;
-      const jitterY = localY + (Math.random() - 0.5) * 0.05;
-
-      const rotX = jitterX * Math.cos(rotation) - jitterY * Math.sin(rotation);
-      const rotY = jitterX * Math.sin(rotation) + jitterY * Math.cos(rotation);
-
-      particles.push({
-        x: x + rotX,
-        y: y + rotY,
-        z: (Math.random() - 0.5) * 0.15,
-      });
-    }
-  });
-
-  return particles;
-}
-
-function createWHMISExplosion(): any[] {
+function createAtom(): any[] {
   const particleArray: any[] = [];
 
-  // OUTER BORDER
-  const outerSize = 14;
-  const borderDensity = 150;
+  const nucleusParticles = 240;
+  for (let i = 0; i < nucleusParticles; i++) {
+    const radius = Math.cbrt(Math.random()) * 1.1;
+    const azimuth = Math.random() * Math.PI * 2;
+    const inclination = Math.acos(2 * Math.random() - 1);
+    particleArray.push({
+      x: radius * Math.sin(inclination) * Math.cos(azimuth),
+      y: radius * Math.sin(inclination) * Math.sin(azimuth),
+      z: radius * Math.cos(inclination),
+    });
+  }
 
-  for (let i = 0; i < borderDensity; i++) {
-    const t = i / borderDensity;
-    // Top
-    for (let j = 0; j < 3; j++) {
+  const orbitRadii = [4, 7, 10];
+  const orbitTilts = [0, Math.PI / 3, -Math.PI / 3];
+  orbitRadii.forEach((radius, orbitIndex) => {
+    const tilt = orbitTilts[orbitIndex];
+    for (let i = 0; i < 420; i++) {
+      const angle = (i / 420) * Math.PI * 2;
+      const thickness = (Math.random() - 0.5) * 0.12;
+      const x = Math.cos(angle) * (radius + thickness);
+      const y = Math.sin(angle) * (radius + thickness);
       particleArray.push({
-        x: -outerSize + t * outerSize * 2,
-        y: outerSize + (Math.random() - 0.5) * 0.4,
-        z: (Math.random() - 0.5) * 0.3,
+        x,
+        y: y * Math.cos(tilt),
+        z: y * Math.sin(tilt),
       });
-    }
-    // Bottom
-    for (let j = 0; j < 3; j++) {
-      particleArray.push({
-        x: -outerSize + t * outerSize * 2,
-        y: -outerSize + (Math.random() - 0.5) * 0.4,
-        z: (Math.random() - 0.5) * 0.3,
-      });
-    }
-    // Left
-    for (let j = 0; j < 3; j++) {
-      particleArray.push({
-        x: -outerSize + (Math.random() - 0.5) * 0.4,
-        y: -outerSize + t * outerSize * 2,
-        z: (Math.random() - 0.5) * 0.3,
-      });
-    }
-    // Right
-    for (let j = 0; j < 3; j++) {
-      particleArray.push({
-        x: outerSize + (Math.random() - 0.5) * 0.4,
-        y: -outerSize + t * outerSize * 2,
-        z: (Math.random() - 0.5) * 0.3,
-      });
-    }
-  }
-
-  // INNER BORDER
-  const innerSize = 10;
-  for (let i = 0; i < borderDensity; i++) {
-    const t = i / borderDensity;
-    particleArray.push({
-      x: -innerSize + t * innerSize * 2,
-      y: innerSize,
-      z: (Math.random() - 0.5) * 0.2,
-    });
-    particleArray.push({
-      x: -innerSize + t * innerSize * 2,
-      y: -innerSize,
-      z: (Math.random() - 0.5) * 0.2,
-    });
-    particleArray.push({
-      x: -innerSize,
-      y: -innerSize + t * innerSize * 2,
-      z: (Math.random() - 0.5) * 0.2,
-    });
-    particleArray.push({
-      x: innerSize,
-      y: -innerSize + t * innerSize * 2,
-      z: (Math.random() - 0.5) * 0.2,
-    });
-  }
-
-  // TEXT - BUILD/DESTROY
-  const textY = 12.5;
-  const textScale = 0.8;
-  const letterSpacing = 1.3;
-  const topText = 'BUILD/DESTROY';
-
-  let xPos = -8.5;
-  for (let char of topText) {
-    const charParticles = createDetailedChar(char, xPos, textY, 0, textScale);
-    particleArray.push(...charParticles);
-    xPos +=
-      char === '/' ? letterSpacing * 0.5 : char === 'I' ? letterSpacing * 0.4 : letterSpacing;
-  }
-
-  xPos = 8.5;
-  for (let char of topText) {
-    const charParticles = createDetailedChar(char, xPos, -textY, Math.PI, textScale);
-    particleArray.push(...charParticles);
-    xPos -=
-      char === '/' ? letterSpacing * 0.5 : char === 'I' ? letterSpacing * 0.4 : letterSpacing;
-  }
-
-  let yPos = 8.5;
-  for (let char of topText) {
-    const charParticles = createDetailedChar(char, -textY - 0.5, yPos, -Math.PI / 2, textScale);
-    particleArray.push(...charParticles);
-    yPos -=
-      char === '/' ? letterSpacing * 0.5 : char === 'I' ? letterSpacing * 0.4 : letterSpacing;
-  }
-
-  yPos = -8.5;
-  for (let char of topText) {
-    const charParticles = createDetailedChar(char, textY + 0.5, yPos, Math.PI / 2, textScale);
-    particleArray.push(...charParticles);
-    yPos +=
-      char === '/' ? letterSpacing * 0.5 : char === 'I' ? letterSpacing * 0.4 : letterSpacing;
-  }
-
-  // CENTRAL EXPLOSION
-  const centerX = 0;
-  const centerY = 0;
-  const coreParticles = 120;
-  const coreRadius = 1.5;
-
-  for (let i = 0; i < coreParticles; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const radius = Math.sqrt(Math.random()) * coreRadius;
-    particleArray.push({
-      x: centerX + Math.cos(angle) * radius,
-      y: centerY + Math.sin(angle) * radius,
-      z: (Math.random() - 0.5) * 0.6,
-    });
-  }
-
-  // Explosive rays (simplified version - reduced for performance)
-  const explosionRays = [
-    { angle: 2.0, spread: 0.08, length: 9, width: 0.3, particles: 70 },
-    { angle: 2.15, spread: 0.1, length: 9.5, width: 0.35, particles: 75 },
-    { angle: 0.7, spread: 0.1, length: 10, width: 0.4, particles: 85 },
-    { angle: 0.9, spread: 0.12, length: 10.5, width: 0.35, particles: 90 },
-    { angle: 6.1, spread: 0.2, length: 9.5, width: 1.0, particles: 110 },
-    { angle: 6.0, spread: 0.25, length: 10, width: 1.2, particles: 120 },
-    { angle: 5.9, spread: 0.2, length: 9, width: 0.9, particles: 100 },
-  ];
-
-  explosionRays.forEach((ray) => {
-    for (let i = 0; i < ray.particles; i++) {
-      const t = i / ray.particles;
-      const angle = ray.angle + (Math.random() - 0.5) * ray.spread;
-      const distance = 1.5 + t * ray.length;
-
-      let x = centerX + Math.cos(angle) * distance;
-      let y = centerY + Math.sin(angle) * distance;
-
-      const widthT = Math.sin(t * Math.PI) * ray.width;
-      const perpAngle = angle + Math.PI / 2;
-      const widthOffset = (Math.random() - 0.5) * widthT;
-
-      x += Math.cos(perpAngle) * widthOffset;
-      y += Math.sin(perpAngle) * widthOffset;
-
-      const z = (Math.random() - 0.5) * (0.8 + t * 2.5);
-
-      particleArray.push({ x, y, z });
     }
   });
-
-  for (let i = 0; i < 200; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 2 + Math.random() * 7;
-    particleArray.push({
-      x: centerX + Math.cos(angle) * distance,
-      y: centerY + Math.sin(angle) * distance,
-      z: (Math.random() - 0.5) * 3,
-    });
-  }
 
   return particleArray;
 }
@@ -1177,4 +929,4 @@ function createHeart(): any[] {
   return particleArray;
 }
 
-export default DexdPage;
+export default AtomPage;

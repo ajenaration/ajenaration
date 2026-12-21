@@ -6,7 +6,7 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import SponsorshipPage from './pages/SponsorshipPage';
 import WorkPage from './pages/WorkPage';
-import DexdPage from './pages/DexdPage';
+import AtomPage from './pages/AtomPage';
 import AboutModal from './components/modals/AboutModal';
 import TechStackModal from './components/modals/TechStackModal';
 import ResumeModal from './components/modals/ResumeModal';
@@ -45,8 +45,8 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-gray-100 font-sans selection:bg-cyan-500 selection:text-white">
-      {currentView === 'dexd' ? (
-        <DexdPage />
+      {currentView === 'atom' ? (
+        <AtomPage />
       ) : (
         <>
           <div className="fixed inset-0 z-0 pointer-events-none opacity-40">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Github, Tag } from 'lucide-react';
+import { X, ExternalLink, Github, Tag } from 'lucide-react';
 import { Project } from '../../types';
 
 interface ProjectDetailModalProps {
@@ -76,19 +76,32 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, isOpen
 
             {/* Links */}
             <div className="pt-6 border-t border-white/10">
-              <h2 className="text-xl font-bold text-cyan-400 mb-4">Project Link</h2>
-              {project.link ? (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-black font-bold rounded-xl transition-all"
-                >
-                  <Github size={20} /> View Repository
-                </a>
-              ) : (
-                <p className="text-gray-400">No public repository link is available for this project.</p>
-              )}
+              <h2 className="text-xl font-bold text-cyan-400 mb-4">Explore Project</h2>
+              <div className="flex flex-wrap gap-3">
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/10 border border-white/10 text-white font-bold rounded-xl hover:bg-white/20 transition-all"
+                  >
+                    <Github size={20} /> View Repository
+                  </a>
+                )}
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-black font-bold rounded-xl transition-all"
+                  >
+                    <ExternalLink size={20} /> Open Interactive Demo
+                  </a>
+                )}
+                {!project.link && !project.demoUrl && (
+                  <p className="text-gray-400">No public repository or demo is available for this project.</p>
+                )}
+              </div>
             </div>
           </div>
         </div>

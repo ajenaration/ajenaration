@@ -19,7 +19,7 @@ export const useNavigation = () => {
     if (path === '/about') return 'about';
     if (path === '/work') return 'work';
     if (path === '/sponsorship') return 'sponsorship';
-    if (path === '/dexd') return 'dexd';
+    if (path === '/atom') return 'atom';
     return 'home';
   }, []);
 

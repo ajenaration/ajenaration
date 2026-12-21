@@ -3,6 +3,15 @@ import { Project } from '../types';
 export const projects: Project[] = [
   {
     id: 1,
+    title: "Atom — Generative Particle Study",
+    description: "A creative-coding experiment built while learning Claude. Three.js positions and morphs particles through an atom, a fixed-gear bicycle, a deadlift, coffee, code, and a heart. Claude generates short reflections; the particle geometry itself is calculated in the app.",
+    tags: ["Three.js", "React", "TypeScript", "Claude API", "Generative Art", "Mathematical Visualization"],
+    image: "/images/atom-particles.svg",
+    link: "",
+    demoUrl: "/atom"
+  },
+  {
+    id: 2,
     title: "Pokéview",
     description: "Built a community data platform for Pokémon trainers with collection analytics, trainer profiles, and searchable in-game data.",
     tags: ["PHP", "AWS", "MySQL", "JavaScript", "Data Analytics"],
@@ -10,7 +19,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/pokeview"
   },
   {
-    id: 2,
+    id: 3,
     title: "Mobile/Web Inventory Upgrade @ Rogers/Fido",
     description: "Contributed to a Rogers/Fido inventory upgrade focused on dependable tracking, reconciliation, and order processing across web and mobile workflows.",
     tags: ["React", "Node.js", "Supply Chain", "Full Stack", "Enterprise Systems"],
@@ -18,7 +27,7 @@ export const projects: Project[] = [
     link: ""
   },
   {
-    id: 3,
+    id: 4,
     title: "Processing @ Brain",
     description: "Created generative visuals that combine Processing, sound reactivity, and interactive motion for immersive art and music experiences.",
     tags: ["Processing", "Generative Art", "Creative Coding", "Sound Reactivity"],
@@ -26,7 +35,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/visuals"
   },
   {
-    id: 4,
+    id: 5,
     title: "WarZone",
     description: "Built a Python and Jupyter model for exploring the likelihood of conflict between countries, pairing analytical methods with clear visualizations.",
     tags: ["Python", "Jupyter Notebooks", "Data Science"],
@@ -34,7 +43,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/warzone"
   },
   {
-    id: 5,
+    id: 6,
     title: "OverTheLuna",
     description: "Built a Shopify storefront for handmade products with AJAX-powered browsing and a responsive purchase experience.",
     tags: ["Shopify", "AJAX", "jQuery", "JavaScript", "PowerBI"],
@@ -42,7 +51,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/overtheluna"
   },
   {
-    id: 6,
+    id: 7,
     title: "Learn2Code",
     description: "A hackathon project designed to help learners develop technical, empathetic, and mental well-being skills through multimedia.",
     tags: ["Python", "Flask", "HTML", "JavaScript", "Angular"],
@@ -50,7 +59,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/hackTheMountain"
   },
   {
-    id: 7,
+    id: 8,
     title: "5G Network Integration @ Rogers",
     description: "Contributed to seamless 5G network infrastructure integration with focus on optimization, reliability, and security. Developed automation scripts for deployment and monitoring.",
     tags: ["5G", "Network Engineering", "Automation", "DevOps", "Infrastructure"],
@@ -58,7 +67,7 @@ export const projects: Project[] = [
     link: ""
   },
   {
-    id: 8,
+    id: 9,
     title: "FlixList",
     description: "A robust media tracking platform built at MLH hackathon with Python, Flask, Docker, and monitoring with Prometheus & Grafana.",
     tags: ["Python", "Flask", "Docker", "AWS", "PostgreSQL"],
@@ -66,7 +75,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/flixlist"
   },
   {
-    id: 9,
+    id: 10,
     title: "YouTubify",
     description: "A Python app that leverages YouTube and Spotify APIs to create curated playlists using NLP and recommendation algorithms.",
     tags: ["Python", "ML/AI", "YouTube API", "Spotify API"],
@@ -74,7 +83,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/youtubify"
   },
   {
-    id: 10,
+    id: 11,
     title: "Daily Report",
     description: "A Python automation script that sends daily email reports using SMTP, demonstrating mail automation and scheduled tasks.",
     tags: ["Python", "SMTP", "HTML", "Automation"],
@@ -82,7 +91,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/daily-report"
   },
   {
-    id: 11,
+    id: 12,
     title: "The Detailed Friend",
     description: "A personal diary application that helps users keep track of life's important moments with Django and React.",
     tags: ["Python", "Django", "JavaScript", "React"],
@@ -90,7 +99,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/the-detailed-friend"
   },
   {
-    id: 12,
+    id: 13,
     title: "Eater",
     description: "A fun collaborative app that helps friends decide what to eat together using React.",
     tags: ["JavaScript", "React"],
@@ -98,7 +107,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/eater"
   },
   {
-    id: 13,
+    id: 14,
     title: "BirthYay!",
     description: "An automated birthday reminder system using Google Sheets and App Scripts with email notifications.",
     tags: ["Google Sheets", "App Scripts", "Automation"],
@@ -106,7 +115,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/birthyay"
   },
   {
-    id: 14,
+    id: 15,
     title: "Multiplication & Me",
     description: "An educational app built with Elm to help grade 2 students learn multiplication through design thinking.",
     tags: ["Elm", "Functional Programming", "Design Thinking"],
@@ -114,7 +123,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/mult-and-me"
   },
   {
-    id: 15,
+    id: 16,
     title: "Portfolio for Derya",
     description: "A professional portfolio website showcasing skills and work experience, built at MLH hackathon.",
     tags: ["Python", "HTML", "CSS", "JavaScript"],
@@ -122,7 +131,7 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/Portfolio"
   },
   {
-    id: 16,
+    id: 17,
     title: "Meal Randomizer Mobile App",
     description: "A fun and intuitive mobile application that helps users discover new meal ideas with customizable dietary filters and ingredient preferences.",
     tags: ["Mobile Development", "React Native", "API Integration", "UX Design"],

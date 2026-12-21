@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-export type ViewType = 'home' | 'about' | 'sponsorship' | 'work' | 'dexd';
+export type ViewType = 'home' | 'about' | 'sponsorship' | 'work' | 'atom';
 
 export interface Project {
   id: number;
@@ -9,6 +9,7 @@ export interface Project {
   tags: string[];
   image: string;
   link: string;
+  demoUrl?: string;
 }
 
 export interface BlogPost {
