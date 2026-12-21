@@ -3,7 +3,7 @@ import { Project } from '../types';
 export const projects: Project[] = [
   {
     id: 1,
-    title: "Atom — Generative Particle Study",
+    title: "Atom: Generative Particle Study",
     description: "A creative-coding experiment built while learning Claude. Three.js positions and morphs particles through an atom, a fixed-gear bicycle, a deadlift, coffee, code, and a heart. Claude generates short reflections; the particle geometry itself is calculated in the app.",
     tags: ["Three.js", "React", "TypeScript", "Claude API", "Generative Art", "Mathematical Visualization"],
     image: "/images/atom-particles.svg",

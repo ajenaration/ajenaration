@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigation } from '../hooks/useNavigation';
-import { WaveIcon } from './ui/CustomIcons';
+import { SirenEyeIcon } from './ui/CustomIcons';
 import { ViewType } from '../types';
 import { Menu, X } from 'lucide-react';
 
@@ -30,10 +30,10 @@ const Navigation: React.FC<NavigationProps> = ({ currentView, onOpenResume }) =>
   };
 
   return (
-    <nav className={`site-nav ${currentView === 'home' ? 'site-nav--editorial' : ''}`}>
+    <nav className="site-nav site-nav--editorial">
       <div className="site-nav__inner">
         <a href="/" onClick={(e) => { e.preventDefault(); navigateTo('home'); }} className="site-nav__brand">
-          <WaveIcon size={24} className="site-nav__mark" />
+          <SirenEyeIcon size={27} className="site-nav__mark" />
           <span>ajenaration</span>
         </a>
         

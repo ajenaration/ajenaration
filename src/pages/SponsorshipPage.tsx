@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Star } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Mail } from 'lucide-react';
 import { sponsors } from '../data/socialLinks';
 import { contentStats } from '../data/contentStats';
 import { ContentStat } from '../types';
@@ -9,59 +9,73 @@ interface SponsorshipPageProps {
 }
 
 const SponsorshipPage: React.FC<SponsorshipPageProps> = ({ onNavigate }) => (
-  <div className="pt-32 pb-20 px-6 min-h-screen">
-    <div className="max-w-6xl mx-auto">
-      <div className="text-center mb-16">
-        <h1 className="text-5xl font-bold mb-6">Sponsorships & <span className="text-cyan-400">Collaborations</span></h1>
-        <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-          Partnering with brands to tell compelling technical stories. From hardware reviews to developer advocacy, I help bridge the gap between product and community.
+  <main className="sponsorship-page">
+    <section className="sponsorship-page__hero">
+      <div className="sponsorship-page__hero-inner">
+        <div className="sponsorship-page__hero-top">
+          <p className="editorial-eyebrow">Partnerships</p>
+          <button type="button" onClick={() => onNavigate('home')} className="editorial-back-link">
+            <ArrowLeft size={16} aria-hidden="true" /> Back home
+          </button>
+        </div>
+        <h1>Good tools deserve good stories.</h1>
+        <p>
+          I’m interested in partnerships with developer-tool and computer-hardware brands. My focus is hands-on technical content that helps people understand what they’re building with and what they’re building on.
         </p>
+        <a href="mailto:collab@ajenaration.com" className="editorial-button editorial-button--primary">
+          <Mail size={16} aria-hidden="true" /> Start a conversation
+        </a>
       </div>
+    </section>
 
-      <div className="mb-20 py-12 border-t-2 border-b-2 border-cyan-500/60 relative overflow-hidden shadow-[0_0_20px_rgba(34,211,238,0.3),inset_0_0_20px_rgba(34,211,238,0.1)]">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-transparent to-blue-500/5 pointer-events-none"></div>
-        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex items-center gap-4 shrink-0">
-            <Star className="text-yellow-400 fill-yellow-400" />
-            <p className="text-lg font-medium">Trusted by industry leaders for hardware reviews & technical advocacy.</p>
-          </div>
-          <div className="w-full md:w-1/2 overflow-hidden relative marquee-mask">
-            <div className="flex gap-8 animate-scroll whitespace-nowrap w-max opacity-50 grayscale hover:grayscale-0 transition-all">
-              {[...sponsors, ...sponsors, ...sponsors, ...sponsors].map((sponsor, index) => (
-                <span key={index} className="font-semibold text-sm tracking-wider">{sponsor}</span>
-              ))}
-            </div>
-          </div>
+    <section className="sponsorship-page__partners" aria-label="Previous partners">
+      <div className="sponsorship-page__partners-inner">
+        <p className="editorial-eyebrow">Past collaborators</p>
+        <div className="sponsorship-page__partner-list">
+          {sponsors.map((sponsor) => <span key={sponsor}>{sponsor}</span>)}
         </div>
       </div>
+    </section>
 
-      <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-        <Play className="text-cyan-400" /> Content Showcase
-      </h2>
-      
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {contentStats.map((stat: ContentStat, index: number) => (
-          <a key={index} href={stat.url} target="_blank" rel="noopener noreferrer" className="block group relative overflow-hidden rounded-xl border border-white/10 bg-[#1a1a1a] hover:border-cyan-500/50 transition-all">
-            <div className="aspect-video overflow-hidden">
-              <img src={stat.image} alt={stat.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div className="absolute inset-0 bg-black/50 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                <div className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white group-hover:scale-110 transition-transform">
-                  {stat.icon}
-                </div>
-              </div>
+    <section className="sponsorship-page__content">
+      <div className="sponsorship-page__section-heading">
+        <div>
+          <p className="editorial-eyebrow">Selected campaigns</p>
+          <h2>Content showcase</h2>
+        </div>
+        <p>Technical explainers, product stories, and behind-the-scenes moments.</p>
+      </div>
+
+      <div className="sponsorship-page__grid">
+        {contentStats.map((stat: ContentStat) => (
+          <a key={stat.title} href={stat.url} target="_blank" rel="noopener noreferrer" className="sponsorship-content-card">
+            <div className="sponsorship-content-card__image">
+              <img src={stat.image} alt={stat.title} />
+              <span className="sponsorship-content-card__play" aria-hidden="true">{stat.icon}</span>
             </div>
-            <div className="p-4">
-              <div className="flex justify-between items-start mb-2">
-                <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">{stat.platform}</span>
-                <span className="text-xs text-gray-400 flex items-center gap-1">{stat.views} views</span>
-              </div>
-              <h3 className="font-bold text-white group-hover:text-cyan-400 transition-colors line-clamp-1">{stat.title}</h3>
+            <div className="sponsorship-content-card__meta">
+              <span>{stat.platform}</span>
+              <span>{stat.views} views</span>
             </div>
+            <h3>{stat.title}<ArrowUpRight size={16} aria-hidden="true" /></h3>
           </a>
         ))}
       </div>
-    </div>
-  </div>
+    </section>
+
+    <section className="sponsorship-page__cta">
+      <div className="sponsorship-page__cta-inner">
+        <p className="editorial-eyebrow">Hardware, software, community</p>
+        <h2>Have a setup or a story in mind?</h2>
+        <p>
+          I’m open to sponsorships involving computer setups, hardware, and developer tools. Tell me what you’re making and who you want to reach.
+        </p>
+        <a href="mailto:collab@ajenaration.com?subject=Partnership%20idea" className="editorial-button editorial-button--light">
+          Pitch a partnership <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  </main>
 );
 
 export default SponsorshipPage;

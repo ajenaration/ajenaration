@@ -43,7 +43,7 @@ const App = () => {
   };
 
   return (
-    <div className={currentView === 'home' ? 'site-shell editorial-home min-h-screen' : 'site-shell min-h-screen bg-[#0a0a0a] text-gray-100 font-sans selection:bg-cyan-500 selection:text-white'}>
+    <div className={currentView === 'atom' ? 'site-shell min-h-screen bg-[#0a0a0a] text-gray-100 font-sans selection:bg-cyan-500 selection:text-white' : 'site-shell editorial-home min-h-screen'}>
       {currentView === 'atom' ? (
         <AtomPage />
       ) : (

@@ -67,7 +67,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 7,
     title: "The Art of Debugging: A Developer's Essential Skill",
-    excerpt: "Debugging isn't just about fixing bugs—it's about understanding your code deeply. Learn strategies and techniques that make you a more effective developer.",
+    excerpt: "Debugging isn't just about fixing bugs. It's about understanding your code deeply. Learn strategies and techniques that make you a more effective developer.",
     date: "May 30, 2025",
     readTime: "12 min read",
     platform: "Medium",

@@ -18,12 +18,13 @@ const Hero: React.FC<HeroProps> = ({ onOpenAboutModal }) => (
           <ArrowUpRight size={16} aria-hidden="true" />
         </button>
 
+        <p className="home-hero__name">Ayana “ajena” Nithey</p>
         <p className="home-hero__eyebrow">Backend engineer <span aria-hidden="true">/</span> Developer advocate</p>
         <h1 className="home-hero__title">
           I build backend systems and help developers get the most out of them.
         </h1>
         <p className="home-hero__description">
-          Engineering, practical education, and technical storytelling—grounded in the work and the people behind it.
+          Engineering, practical education, and technical storytelling. Grounded in the work and the people behind it.
         </p>
 
         <div className="home-hero__actions">
@@ -49,7 +50,6 @@ const Hero: React.FC<HeroProps> = ({ onOpenAboutModal }) => (
       <figure className="home-hero__portrait">
         <img src={mainImage} alt="Ayana smiling in a four-photo collage" />
         <figcaption>
-          <span>Ayana Nithey</span>
           <span><MapPin size={14} aria-hidden="true" /> Toronto &amp; New York</span>
         </figcaption>
       </figure>
