@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import SponsorshipPage from './pages/SponsorshipPage';
 import WorkPage from './pages/WorkPage';
+import ResourcesPage from './pages/ResourcesPage';
 import AtomPage from './pages/AtomPage';
 import AboutModal from './components/modals/AboutModal';
 import TechStackModal from './components/modals/TechStackModal';
@@ -72,6 +73,9 @@ const App = () => {
             )}
             {currentView === 'sponsorship' && (
               <SponsorshipPage onNavigate={handleNavigate} />
+            )}
+            {currentView === 'resources' && (
+              <ResourcesPage />
             )}
             
             <Footer />

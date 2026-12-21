@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeft, ArrowUpRight, Mail } from 'lucide-react';
 import { sponsors } from '../data/socialLinks';
 import { contentStats } from '../data/contentStats';
+import { inquiryEmailDrafts } from '../data/emailDrafts';
 import { ContentStat } from '../types';
 
 interface SponsorshipPageProps {
@@ -22,7 +23,7 @@ const SponsorshipPage: React.FC<SponsorshipPageProps> = ({ onNavigate }) => (
         <p>
           I’m interested in partnerships with developer-tool and computer-hardware brands. My focus is hands-on technical content that helps people understand what they’re building with and what they’re building on.
         </p>
-        <a href="mailto:collab@ajenaration.com" className="editorial-button editorial-button--primary">
+        <a href={inquiryEmailDrafts.partnership} className="editorial-button editorial-button--primary">
           <Mail size={16} aria-hidden="true" /> Start a conversation
         </a>
       </div>
@@ -70,9 +71,10 @@ const SponsorshipPage: React.FC<SponsorshipPageProps> = ({ onNavigate }) => (
         <p>
           I’m open to sponsorships involving computer setups, hardware, and developer tools. Tell me what you’re making and who you want to reach.
         </p>
-        <a href="mailto:collab@ajenaration.com?subject=Partnership%20idea" className="editorial-button editorial-button--light">
+        <a href={inquiryEmailDrafts.partnership} className="editorial-button editorial-button--light">
           Pitch a partnership <ArrowUpRight size={16} aria-hidden="true" />
         </a>
+        <p className="sponsorship-page__email-note">Opens an email draft with a few prompts to help start the conversation.</p>
       </div>
     </section>
   </main>

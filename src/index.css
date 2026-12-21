@@ -762,6 +762,55 @@
   margin-top: 1.8rem;
 }
 
+.contact-cta__email-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  max-width: 760px;
+  margin-top: 1.8rem;
+}
+
+.contact-cta__email-start label {
+  grid-column: 1 / -1;
+  color: #f1d0c3;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.contact-cta__email-start select {
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.65rem 2.4rem 0.65rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 0;
+  background: #282622;
+  color: #f8f5ef;
+  font: 500 0.82rem 'DM Sans', sans-serif;
+}
+
+.contact-cta__email-start select:focus-visible {
+  outline: 2px solid #d6a18e;
+  outline-offset: 3px;
+}
+
+.contact-cta__email-start > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #c8c0b5;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.sponsorship-page__email-note {
+  max-width: 660px;
+  margin: 0.9rem 0 0;
+  color: #c8c0b5;
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
 .editorial-button--light {
   padding: 0.75rem 1.15rem;
   background: var(--paper-light);
@@ -779,6 +828,44 @@
 
 .editorial-home .contact-cta__link:hover {
   color: #fff;
+}
+
+.home-resource {
+  padding: 3.5rem 1.5rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgb(251 249 245 / 55%);
+}
+
+.home-resource__inner {
+  display: flex;
+  width: min(100%, 1120px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 0 auto;
+}
+
+.home-resource__inner > div {
+  max-width: 700px;
+}
+
+.home-resource h2,
+.resources-page__contact h2 {
+  margin: 0;
+  font: 400 clamp(2.2rem, 4vw, 3.3rem)/1 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.035em;
+}
+
+.home-resource__inner > div > p:last-child {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.home-resource .editorial-button {
+  flex: 0 0 auto;
 }
 
 .editorial-eyebrow {
@@ -810,7 +897,8 @@
 
 .about-page,
 .work-page,
-.sponsorship-page {
+.sponsorship-page,
+.resources-page {
   padding-top: 72px;
 }
 
@@ -822,9 +910,135 @@
 .work-page__hero-inner,
 .sponsorship-page__hero-inner,
 .sponsorship-page__partners-inner,
-.sponsorship-page__content {
+.sponsorship-page__content,
+.resources-page__hero-inner,
+.resources-page__collection,
+.resources-page__contact {
   width: min(100% - 3rem, 1120px);
   margin: 0 auto;
+}
+
+.resources-page__hero {
+  padding: 4.5rem 0 4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.resources-page__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.resources-page__hero h1 {
+  max-width: 850px;
+  margin: 2rem 0 0;
+  font: 400 clamp(3.2rem, 7vw, 6.4rem)/0.98 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.resources-page__hero-inner > p {
+  max-width: 680px;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.resources-page__collection {
+  padding: 4rem 0 2.5rem;
+}
+
+.resources-page__resource {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  border: 1px solid var(--line);
+  background: var(--paper-light);
+}
+
+.resources-page__resource-copy {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.resources-page__resource-copy h2 {
+  margin: 0;
+  font: 400 clamp(2.5rem, 4vw, 3.6rem)/1 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.035em;
+}
+
+.resources-page__resource-copy > p:not(.editorial-eyebrow) {
+  max-width: 470px;
+  margin: 1rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.resources-page__file-note {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.resources-page__preview {
+  padding: clamp(2rem, 4vw, 3rem);
+  background: #eae4da;
+}
+
+.resources-page__preview-label {
+  margin: 0 0 1.4rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.resources-page__preview ol {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resources-page__preview li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.7rem;
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.resources-page__preview li span {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.resources-page__note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.resources-page__contact {
+  padding: 3rem 0 6rem;
+  border-top: 1px solid var(--line);
+}
+
+.resources-page__contact h2 {
+  max-width: 720px;
+}
+
+.resources-page__contact .editorial-button {
+  margin-top: 1.3rem;
 }
 
 .about-page__inner {
@@ -1568,6 +1782,12 @@
     gap: 1.3rem;
   }
 
+  .home-resource__inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
   .about-page__partnerships {
     grid-template-columns: 1fr;
     align-items: start;
@@ -1704,6 +1924,10 @@
     padding: 0.5rem 1.25rem 4rem;
   }
 
+  .home-resource {
+    padding: 2.8rem 1.25rem;
+  }
+
   .contact-cta__panel {
     padding: 2.3rem 1.5rem;
   }
@@ -1717,9 +1941,19 @@
     flex-direction: column;
   }
 
+  .contact-cta__email-start {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-cta__email-start label,
+  .contact-cta__email-start > p {
+    grid-column: 1;
+  }
+
   .about-page,
   .work-page,
-  .sponsorship-page {
+  .sponsorship-page,
+  .resources-page {
     padding-top: 64px;
   }
 
@@ -1732,6 +1966,9 @@
   .sponsorship-page__hero-inner,
   .sponsorship-page__partners-inner,
   .sponsorship-page__content,
+  .resources-page__hero-inner,
+  .resources-page__collection,
+  .resources-page__contact,
   .editorial-carousel__inner {
     width: calc(100% - 2.5rem);
   }
@@ -1826,6 +2063,31 @@
 
   .sponsorship-page__hero {
     padding: 2.5rem 0 3rem;
+  }
+
+  .resources-page__hero {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .resources-page__hero h1 {
+    margin-top: 1.5rem;
+  }
+
+  .resources-page__collection {
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .resources-page__resource {
+    grid-template-columns: 1fr;
+  }
+
+  .resources-page__resource-copy,
+  .resources-page__preview {
+    padding: 1.5rem;
+  }
+
+  .resources-page__contact {
+    padding: 2.5rem 0 4rem;
   }
 
   .sponsorship-page__hero h1 {

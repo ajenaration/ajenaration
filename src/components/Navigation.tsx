@@ -42,6 +42,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentView, onOpenResume }) =>
           <button onClick={() => navigateTo('home')} className={`site-nav__link ${currentView === 'home' ? 'is-active' : ''}`}>Home</button>
           <button onClick={() => navigateTo('about')} className={`site-nav__link ${currentView === 'about' ? 'is-active' : ''}`}>About</button>
           <button onClick={() => navigateTo('work')} className={`site-nav__link ${currentView === 'work' ? 'is-active' : ''}`}>Work</button>
+          <button onClick={() => navigateTo('resources')} className={`site-nav__link ${currentView === 'resources' ? 'is-active' : ''}`}>Resources</button>
           <button onClick={() => navigateTo('sponsorship')} className={`site-nav__link ${currentView === 'sponsorship' ? 'is-active' : ''}`}>Sponsorship</button>
           <button 
             onClick={onOpenResume}
@@ -73,20 +74,26 @@ const Navigation: React.FC<NavigationProps> = ({ currentView, onOpenResume }) =>
             >
               Home
             </button>
-            <button 
-              onClick={() => handleMenuClick(() => navigateTo('about'))} 
+            <button
+              onClick={() => handleMenuClick(() => navigateTo('about'))}
               className={`site-nav__mobile-link ${currentView === 'about' ? 'is-active' : ''}`}
             >
               About
             </button>
-            <button 
-              onClick={() => handleMenuClick(() => navigateTo('work'))} 
+            <button
+              onClick={() => handleMenuClick(() => navigateTo('work'))}
               className={`site-nav__mobile-link ${currentView === 'work' ? 'is-active' : ''}`}
             >
               Work
             </button>
-            <button 
-              onClick={() => handleMenuClick(() => navigateTo('sponsorship'))} 
+            <button
+              onClick={() => handleMenuClick(() => navigateTo('resources'))}
+              className={`site-nav__mobile-link ${currentView === 'resources' ? 'is-active' : ''}`}
+            >
+              Resources
+            </button>
+            <button
+              onClick={() => handleMenuClick(() => navigateTo('sponsorship'))}
               className={`site-nav__mobile-link ${currentView === 'sponsorship' ? 'is-active' : ''}`}
             >
               Sponsorship
