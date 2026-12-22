@@ -5,7 +5,7 @@ const stickers: { id: string; title: string; story: string; icon: LucideIcon; po
   {
     id: 'smash-bros',
     title: 'PC/Switch Gamer',
-    story: 'Super Smash Bros. Ultimate is my fave.',
+    story: 'Super Smash Bros. Ultimate is my fave, but I also play Marvel Rivals, Valorant, Hex Puzzle Adventure, and The Legend of Zelda: Tears of the Kingdom.',
     icon: Gamepad2,
     position: 'top-left'
   },

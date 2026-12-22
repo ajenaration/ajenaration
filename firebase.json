@@ -12,6 +12,7 @@
     ]
   },
   "hosting": {
+    "site": "ajenaration",
     "public": "dist",
     "ignore": [
       "firebase.json",

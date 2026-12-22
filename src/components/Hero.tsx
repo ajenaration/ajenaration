@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDownRight, ArrowUpRight, Github, Instagram, Linkedin, MapPin, Twitter, Youtube } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Download, Github, Instagram, Linkedin, MapPin, Twitter, Youtube } from 'lucide-react';
 import { TiktokIcon, BlueskyIcon } from './ui/CustomIcons';
 import { socialLinks } from '../data/socialLinks';
 import HomeStickers from './HomeStickers';
@@ -32,7 +32,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenAboutModal }) => (
             Explore my work <ArrowDownRight size={17} aria-hidden="true" />
           </a>
           <a href="/ayana-n-resume.pdf" download className="editorial-button editorial-button--text">
-            Download résumé <ArrowUpRight size={16} aria-hidden="true" />
+            Download résumé <Download size={16} aria-hidden="true" />
           </a>
         </div>
 
