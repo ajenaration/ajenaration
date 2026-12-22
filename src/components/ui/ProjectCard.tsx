@@ -1,6 +1,7 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Project } from '../../types';
+import PortfolioDevicePreview from '../PortfolioDevicePreview';
 
 interface ProjectCardProps {
   project: Project;
@@ -16,7 +17,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, variant = '
   >
     <div className={variant === 'editorial' ? 'project-card__image' : 'h-48 overflow-hidden'}>
       {variant === 'default' && <div className="absolute inset-0 bg-cyan-500/10 group-hover:bg-cyan-500/0 transition-colors z-10"></div>}
-      <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+      {project.previewVideoUrl ? (
+        <PortfolioDevicePreview
+          videoUrl={project.previewVideoUrl}
+          phoneVideoUrl={project.phonePreviewVideoUrl}
+          poster={project.image}
+          phonePoster={project.phonePreviewPoster}
+        />
+      ) : (
+        <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+      )}
     </div>
     <div className={variant === 'editorial' ? 'project-card__content' : 'p-6'}>
       <div className={variant === 'editorial' ? 'project-card__tags' : 'flex flex-wrap gap-2 mb-4'}>

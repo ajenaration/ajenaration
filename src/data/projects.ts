@@ -35,6 +35,18 @@ export const projects: Project[] = [
     link: "https://github.com/ajenaration/visuals"
   },
   {
+    id: 18,
+    title: "Particle Network Visualizer",
+    description: "A reusable React and Canvas 2D version of the particle network from my previous portfolio. The walkthrough shows the original site in context on a laptop and phone.",
+    tags: ["React", "Canvas 2D", "TypeScript", "Generative Art", "Open Source"],
+    image: "/images/previous-portfolio-poster.jpg",
+    link: "https://github.com/ajenaration/blue-portfolio",
+    demoUrl: "/visualizer",
+    previewVideoUrl: "/videos/previous-portfolio-walkthrough.mp4",
+    phonePreviewVideoUrl: "/videos/previous-portfolio-mobile.mp4",
+    phonePreviewPoster: "/images/previous-portfolio-mobile-poster.jpg"
+  },
+  {
     id: 5,
     title: "WarZone",
     description: "Built a Python and Jupyter model for exploring the likelihood of conflict between countries, pairing analytical methods with clear visualizations.",

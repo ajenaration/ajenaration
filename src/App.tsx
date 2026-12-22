@@ -7,6 +7,7 @@ import SponsorshipPage from './pages/SponsorshipPage';
 import WorkPage from './pages/WorkPage';
 import ResourcesPage from './pages/ResourcesPage';
 import AtomPage from './pages/AtomPage';
+import ParticleNetworkPage from './pages/ParticleNetworkPage';
 import AboutModal from './components/modals/AboutModal';
 import TechStackModal from './components/modals/TechStackModal';
 import ResumeModal from './components/modals/ResumeModal';
@@ -43,10 +44,14 @@ const App = () => {
     new Audio(nameAudio).play();
   };
 
+  const isDarkPage = currentView === 'atom' || currentView === 'visualizer';
+
   return (
-    <div className={currentView === 'atom' ? 'site-shell min-h-screen bg-[#0a0a0a] text-gray-100 font-sans selection:bg-cyan-500 selection:text-white' : 'site-shell editorial-home min-h-screen'}>
+    <div className={isDarkPage ? 'site-shell min-h-screen bg-[#0a0a0a] text-gray-100 font-sans selection:bg-cyan-500 selection:text-white' : 'site-shell editorial-home min-h-screen'}>
       {currentView === 'atom' ? (
         <AtomPage />
+      ) : currentView === 'visualizer' ? (
+        <ParticleNetworkPage />
       ) : (
         <>
           <div className="relative z-10">

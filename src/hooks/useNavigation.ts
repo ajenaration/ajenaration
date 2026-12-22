@@ -21,6 +21,7 @@ export const useNavigation = () => {
     if (path === '/sponsorship') return 'sponsorship';
     if (path === '/resources') return 'resources';
     if (path === '/atom') return 'atom';
+    if (path === '/visualizer') return 'visualizer';
     return 'home';
   }, []);
 
