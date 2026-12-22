@@ -414,14 +414,15 @@
   width: 100%;
   max-width: 430px;
   margin: 0 0 0 auto;
+  position: relative;
+  isolation: isolate;
 }
 
 .home-hero__portrait img {
   display: block;
   width: 100%;
-  aspect-ratio: 0.87;
-  border: 1px solid var(--line);
-  object-fit: cover;
+  aspect-ratio: auto;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -438,6 +439,182 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+}
+
+.home-stickers {
+  position: absolute;
+  inset: 0 0 2.1rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.home-stickers__motion-control {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.25rem;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgb(251 249 245 / 92%);
+  color: var(--muted);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.home-stickers__motion-control:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.home-stickers__motion-control:focus-visible,
+.home-sticker:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.home-stickers__motion-control:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.home-sticker {
+  position: absolute;
+  display: inline-flex;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgb(251 249 245 / 96%);
+  color: var(--accent);
+  box-shadow: 0 6px 18px rgb(34 31 27 / 13%);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: home-sticker-float 5.2s ease-in-out infinite;
+  transition: border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+
+.home-stickers.is-paused .home-sticker {
+  animation-play-state: paused;
+}
+
+.home-sticker:hover,
+.home-sticker:focus-visible {
+  animation-play-state: paused;
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgb(34 31 27 / 18%);
+  color: var(--ink);
+}
+
+.home-sticker.is-visible {
+  z-index: 20;
+  animation-play-state: paused;
+}
+
+.home-sticker--top-left {
+  top: 13%;
+  left: 5%;
+}
+
+.home-sticker--top-right {
+  top: 8%;
+  right: 15%;
+}
+
+.home-sticker--middle-left {
+  top: 44%;
+  left: 0;
+}
+
+.home-sticker--middle-right {
+  top: 48%;
+  right: 0;
+}
+
+.home-sticker--bottom-left {
+  bottom: 17%;
+  left: 9%;
+}
+
+.home-sticker--bottom-center {
+  bottom: 5%;
+  left: calc(50% - 23px);
+}
+
+.home-sticker--bottom-right {
+  right: 9%;
+  bottom: 20%;
+}
+
+.home-sticker__story {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.65rem);
+  z-index: 5;
+  display: grid;
+  width: min(200px, calc(100vw - 90px));
+  gap: 0.3rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  background: var(--paper-light);
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgb(34 31 27 / 12%);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: auto;
+  transform: translate(6px, -50%);
+  visibility: hidden;
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+}
+
+.home-sticker__story strong {
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+
+.home-sticker--top-right .home-sticker__story,
+.home-sticker--middle-right .home-sticker__story,
+.home-sticker--bottom-right .home-sticker__story {
+  right: calc(100% + 0.65rem);
+  left: auto;
+  transform: translate(-6px, -50%);
+}
+
+.home-sticker--bottom-center .home-sticker__story {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 0.65rem);
+  left: 50%;
+  transform: translate(-50%, 6px);
+}
+
+.home-sticker.is-visible .home-sticker__story {
+  opacity: 1;
+  transform: translate(0, -50%);
+  visibility: visible;
+}
+
+.home-sticker--bottom-center.is-visible .home-sticker__story {
+  transform: translate(-50%, 0);
+}
+
+@keyframes home-sticker-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .partner-strip {
@@ -1888,7 +2065,16 @@
   }
 
   .home-hero__portrait img {
-    aspect-ratio: 1.03;
+    aspect-ratio: auto;
+  }
+
+  .home-sticker {
+    width: 42px;
+    height: 42px;
+  }
+
+  .home-sticker__story {
+    width: min(175px, calc(100vw - 84px));
   }
 
   .home-section {
@@ -2127,6 +2313,10 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-scroll {
     animation: none;
+  }
+
+  .home-sticker {
+    animation: none !important;
   }
 
   .editorial-home *,

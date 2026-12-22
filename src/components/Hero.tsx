@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowDownRight, ArrowUpRight, Github, Instagram, Linkedin, MapPin, Twitter, Youtube } from 'lucide-react';
 import { TiktokIcon, BlueskyIcon } from './ui/CustomIcons';
 import { socialLinks } from '../data/socialLinks';
-import mainImage from '../ajenaration-main.jpg';
+import HomeStickers from './HomeStickers';
 
 interface HeroProps {
   onOpenAboutModal: () => void;
@@ -48,7 +48,8 @@ const Hero: React.FC<HeroProps> = ({ onOpenAboutModal }) => (
       </div>
 
       <figure className="home-hero__portrait">
-        <img src={mainImage} alt="Ayana smiling in a four-photo collage" />
+        <img src="/images/ayana-hero.png" alt="Portrait of Ayana with a white cutout outline" />
+        <HomeStickers />
         <figcaption>
           <span><MapPin size={14} aria-hidden="true" /> Toronto &amp; New York</span>
         </figcaption>
